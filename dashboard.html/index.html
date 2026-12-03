@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satta King</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #eef2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .auth-wrapper {
+      width: 100%;
+      max-width: 380px;
+      padding: 15px;
+    }
+    .auth-card {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .brand-logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 16px;
+      color: #333333;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+    input {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-green {
+      background: #16a34a;
+      margin-top: 5px;
+    }
+    .btn-green:hover {
+      background: #15803d;
+    }
+    .btn-blue {
+      background: #2563eb;
+      margin-bottom: 12px;
+    }
+    .btn-blue:hover {
+      background: #1d4ed8;
+    }
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+    .auth-links a {
+      color: #007bff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+    /* ऐप के अंदर दिखने वाला OTP और मैसेज बॉक्स */
+    .in-app-msg {
+      display: none;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .msg-otp {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .msg-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand-logo">Satta King</div>
+
+    <!-- ऐप के अंदर OTP और मैसेज दिखाने का बॉक्स -->
+    <div id="app-notification" class="in-app-msg"></div>
+
+    <!-- 1. Login Form -->
+    <div id="login-box">
+      <h3>LOGIN ACCOUNT</h3>
+      <form id="login-form">
+        <input type="tel" id="login-phone" placeholder="Mobile Number" maxlength="10" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button type="submit" class="btn-green">Login</button>
+      </form>
+      <div class="auth-links">
+        <a onclick="switchBox('forgot-password-box')">Forgot Password?</a>
+        <a onclick="switchBox('signup-box')">Create New Account</a>
+      </div>
+    </div>
+
+    <!-- 2. Signup Form -->
+    <div id="signup-box" style="display: none;">
+      <h3>CREATE ACCOUNT</h3>
+      <form id="signup-form">
+        <input type="text" id="signup-name" placeholder="Your Full Name" required>
+        <input type="tel" id="signup-phone" placeholder="Valid 10-digit Indian Number" maxlength="10" required>
+        <button type="button" id="btn-signup-otp" class="btn-blue" onclick="sendOTP('signup')">Send OTP</button>
+        <input type="text" id="signup-otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+        <input type="password" id="signup-password" placeholder="Create Password(Min 6 digits)" minlength="6" required>
+        <button type="submit" class="btn-green">Create Account</button>
+      </form>
+      <div class="auth-links" style="justify-content: center;">
+        <a onclick="switchBox('login-box')">Already have an account? Login</a>
+      </div>
+    </div>
+
+    <!-- 3. Forgot Password Form -->
+    <div id="forgot-password-box" style="display: none;">
+      <h3>RESET PASSWORD</h3>
+      <form id="forgot-password-form">
+        <input type="tel" id="forgot-phone" placeholder="Registered Mobile Number" maxlength="10" required>
+        <button type="button" id="btn-forgot-otp" class="btn-blue" onclick="sendOTP('forgot')">Send OTP</button>
+        <input type="text" id="forgot-otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+        <input type="password" id="forgot-new-password" placeholder="New Password(Min 6 digits)" minlength="6" required>
+        <button type="submit" class="btn-green">Reset Password</button>
+      </form>
+      <div class="auth-links" style="justify-content: center;">
+        <a onclick="switchBox('login-box')">Back to Login</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // होम पेज की फाइल का नाम यहाँ सेट करें (अगर index.html है तो वही लिखें)
+  const HOME_PAGE = "dashd.html";
+
+  let generatedOTP = null;
+
+  // ऐप के अंदर ही मैसेज या OTP दिखाने का फंक्शन
+  function showAppMessage(text, isError = false) {
+    const box = document.getElementById('app-notification');
+    box.style.display = 'block';
+    box.className = 'in-app-msg ' + (isError ? 'msg-error' : 'msg-otp');
+    box.innerHTML = text;
+  }
+
+  // असली भारतीय मोबाइल नंबर की सख्त जाँच
+  function isValidIndianPhone(phone) {
+    // 1. 10 अंकों का होना चाहिए और 6, 7, 8 या 9 से शुरू होना चाहिए
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      return false;
+    }
+    // 2. एक ही अंक के 10 बार दोहराव वाले फर्जी नंबर रोकें (जैसे 9999999999, 8888888888)
+    if (/^(\d)\1{9}$/.test(phone)) {
+      return false;
+    }
+    // 3. आम फर्जी/टेस्ट नंबर रोकें
+    const fakeNumbers = ["9876543210", "9123456789", "6789012345", "7890123456", "8901234567"];
+    if (fakeNumbers.includes(phone)) {
+      return false;
+    }
+    return true;
+  }
+
+  // बॉक्स बदलने का फंक्शन
+  function switchBox(boxId) {
+    generatedOTP = null;
+    document.getElementById('app-notification').style.display = 'none';
+    document.getElementById('login-box').style.display = 'none';
+    document.getElementById('signup-box').style.display = 'none';
+    document.getElementById('forgot-password-box').style.display = 'none';
+    document.getElementById(boxId).style.display = 'block';
+  }
+
+  // ऐप के अंदर OTP जनरेट करने का फंक्शन
+  function sendOTP(mode) {
+    const btn = document.getElementById(mode === 'signup' ? 'btn-signup-otp' : 'btn-forgot-otp');
+    const phoneInputId = (mode === 'signup') ? 'signup-phone' : 'forgot-phone';
+    const rawPhone = document.getElementById(phoneInputId).value.trim();
+
+    if (!isValidIndianPhone(rawPhone)) {
+      showAppMessage("कृपया सही और चालू 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें!", true);
+      return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('Satta King_all_users')) || {};
+    if (mode === 'signup' && users[rawPhone]) {
+      showAppMessage("यह नंबर पहले से रजिस्टर्ड है। कृपया Login करें।", true);
+      return;
+    }
+    if (mode === 'forgot' && !users[rawPhone]) {
+      showAppMessage("यह नंबर रजिस्टर्ड नहीं है। कृपया पहले नया अकाउंट बनाएं।", true);
+      return;
+    }
+
+    // 6-अंकों का नया OTP बनाएं और सीधे ऐप के अंदर दिखाएं
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+    showAppMessage("आपका SK Royal OTP है: <span style='font-size:18px; letter-spacing:2px;'>" + generatedOTP + "</span>");
+    btn.innerText = "Resend OTP";
+  }
+
+  // 1. नया अकाउंट बनाना (Signup)
+  document.getElementById('signup-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('signup-name').value.trim();
+    const phone = document.getElementById('signup-phone').value.trim();
+    const otp = document.getElementById('signup-otp').value.trim();
+    const password = document.getElementById('signup-password').value;
+
+    if (!isValidIndianPhone(phone)) {
+      showAppMessage("कृपया सही 10 अंकों का भारतीय नंबर दर्ज करें!", true);
+      return;
+    }
+
+    if (!generatedOTP) {
+      showAppMessage("कृपया पहले 'Send OTP' बटन पर क्लिक करें।", true);
+      return;
+    }
+
+    if (otp !== generatedOTP) {
+      showAppMessage("गलत OTP! ऊपर हरे बॉक्स में दिख रहा 6-अंकों का कोड डालें।", true);
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem('sk_all_users')) || {};
+    users[phone] = {
+      name: name,
+      phone: phone,
+      password: password,
+      balance: "0.00"
+    };
+    localStorage.setItem('Satta King_all_users', JSON.stringify(users));
+
+    localStorage.setItem('Satta King_name', name);
+    localStorage.setItem('Satta King_phone', phone);
+    localStorage.setItem('Satta King_pass', password);
+    localStorage.setItem('Satta King_balance', "0.00");
+    localStorage.setItem('isLoggedIn', "true");
+
+    generatedOTP = null;
+    showAppMessage("अकाउंट बन गया है! होम पेज खुल रहा है...");
+    setTimeout(function () {
+      window.location.href = HOME_PAGE;
+    }, 800);
+  });
+
+  // 2. लॉगिन करना (Login)
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const phone = document.getElementById('login-phone').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    const users = JSON.parse(localStorage.getItem('Satta King_all_users')) || {};
+
+    if (users[phone] && users[phone].password === password) {
+      localStorage.setItem('Satta King_name', users[phone].name);
+      localStorage.setItem('Satta King_phone', users[phone].phone);
+      localStorage.setItem('Satta King_pass', users[phone].password);
+      localStorage.setItem('Satta King_balance', users[phone].balance);
+      localStorage.setItem('isLoggedIn', "true");
+
+      showAppMessage("लॉगिन सफल! होम पेज खुल रहा है...");
+      setTimeout(function () {
+        window.location.href = HOME_PAGE;
+      }, 600);
+    } else {
+      showAppMessage("गलत मोबाइल नंबर या पासवर्ड!", true);
+    }
+  });
+
+  // 3. पासवर्ड बदलना (Forgot Password)
+  document.getElementById('forgot-password-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const phone = document.getElementById('forgot-phone').value.trim();
+    const otp = document.getElementById('forgot-otp').value.trim();
+    const newPassword = document.getElementById('forgot-new-password').value;
+
+    if (!isValidIndianPhone(phone)) {
+      showAppMessage("कृपया सही 10 अंकों का भारतीय नंबर दर्ज करें!", true);
+      return;
+    }
+
+    if (!generatedOTP) {
+      showAppMessage("कृपया पहले 'Send OTP' बटन पर क्लिक करें।", true);
+      return;
+    }
+
+    if (otp !== generatedOTP) {
+      showAppMessage("गलत OTP! ऊपर हरे बॉक्स में दिख रहा 6-अंकों का कोड डालें।", true);
+      return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('Satta King_all_users')) || {};
+    if (!users[phone]) {
+      showAppMessage("यह नंबर रजिस्टर्ड नहीं है। कृपया पहले नया अकाउंट बनाएं।", true);
+      return;
+    }
+
+    users[phone].password = newPassword;
+    localStorage.setItem('Satta King_all_users', JSON.stringify(users));
+
+    if (localStorage.getItem('Satta King_phone') === phone) {
+      localStorage.setItem('Satta King_pass', newPassword);
+    }
+
+    generatedOTP = null;
+    showAppMessage("पासवर्ड बदल गया है! लॉगिन पेज खुल रहा है...");
+    setTimeout(function () {
+      switchBox('login-box');
+    }, 800);
+  });
+
+</script>
+</body>
+</html>
