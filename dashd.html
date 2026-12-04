@@ -9,26 +9,22 @@
         body { background: #070b14; color: #f8fafc; display: flex; justify-content: center; }
         .app { width: 100%; max-width: 440px; background: #0f172a; min-height: 100vh; padding-bottom: 85px; border-left: 1px solid #1e293b; border-right: 1px solid #1e293b; }
         
-        /* Top Bar */
         .top { background: #1e293b; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #facc15; position: sticky; top: 0; z-index: 20; }
         .top h4 { color: #facc15; font-size: 16px; }
         .top p { font-size: 12px; color: #94a3b8; }
         .bal { background: linear-gradient(135deg, #facc15, #ca8a04); color: #070b14; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 13px; }
         
-        /* Banner */
         .banner { margin: 14px; background: linear-gradient(135deg, #1e1b4b, #312e81); padding: 20px; border-radius: 14px; text-align: center; border: 1px solid #facc15; }
         .banner h1 { color: #facc15; font-size: 26px; letter-spacing: 2px; }
         .banner p { font-size: 12px; color: #cbd5e1; margin: 4px 0 12px; }
         .banner button { background: #facc15; color: #070b14; border: none; padding: 9px 22px; border-radius: 20px; font-weight: 800; cursor: pointer; }
 
-        /* 4 Main Action Buttons (Aapki Purani Website Jaisa) */
         .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px; }
         .q-btn { background: #1e293b; padding: 12px 6px; border-radius: 12px; text-align: center; border: 1px solid #334155; cursor: pointer; transition: 0.2s; }
         .q-btn:hover { border-color: #facc15; }
         .q-btn .ico { font-size: 20px; margin-bottom: 5px; }
         .q-btn span { font-size: 11px; font-weight: 600; color: #e2e8f0; }
 
-        /* Live Result Board */
         .board { margin: 14px; background: #1e293b; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
         .board-head { background: #facc15; color: #070b14; padding: 9px; text-align: center; font-weight: 900; font-size: 13px; }
         table { width: 100%; border-collapse: collapse; text-align: center; font-size: 12px; }
@@ -37,13 +33,11 @@
         .num-ok { color: #22c55e; font-weight: 900; font-size: 16px; }
         .num-wait { color: #facc15; font-weight: bold; }
 
-        /* Game Hub Modal (Play Game Click Par Khulne Wala) */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; padding: 14px; z-index: 50; }
         .modal-card { background: #1e293b; width: 100%; max-width: 390px; padding: 20px; border-radius: 16px; border: 1px solid #facc15; max-height: 90vh; overflow-y: auto; }
         .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
         .modal-head h3 { color: #facc15; font-size: 17px; }
         
-        /* Game Mode Pills */
         .mode-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
         .mode-pill { background: #0f172a; border: 1px solid #475569; color: #cbd5e1; padding: 10px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: bold; cursor: pointer; }
         .mode-pill.active { background: #22c55e; color: #052e16; border-color: #22c55e; }
@@ -52,7 +46,6 @@
         select, input { width: 100%; padding: 11px; margin-bottom: 12px; background: #0f172a; border: 1px solid #475569; color: #fff; border-radius: 8px; font-size: 14px; }
         .btn-submit { width: 100%; padding: 12px; background: linear-gradient(90deg, #facc15, #eab308); color: #070b14; border: none; border-radius: 8px; font-weight: 900; font-size: 14px; cursor: pointer; }
 
-        /* History & Bottom Nav */
         .history { margin: 14px; background: #1e293b; padding: 12px; border-radius: 12px; font-size: 12px; }
         .h-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #334155; }
         .nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: #1e293b; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 0; border-top: 1px solid #334155; text-align: center; font-size: 11px; color: #94a3b8; }
@@ -62,7 +55,6 @@
 <body>
 
 <div class="app">
-    <!-- Top Header -->
     <div class="top">
         <div>
             <h4 id="u-name">Loading...</h4>
@@ -71,35 +63,31 @@
         <div class="bal" onclick="openProWalletModal('ADD')" style="cursor:pointer;"><span id="u-bal">0.00</span> PTS</div>
     </div>
 
-    <!-- Satta King Banner -->
     <div class="hero banner">
         <h2>Satta King</h2>
         <p>ALL MARKETS & GAME OPTIONS LIVE</p>
       <button onclick="window.location.href='play.html'">🎮 Play Game</button>
     </div>
 
-    <!-- 4 Action Icons (Play Game Par Click Karte Hi Saare Options Khulenge) -->
     <div class="quick-grid">
         <div class="q-btn" onclick="window.location.href='play.html'">
             <div class="ico">🎮</div>
             <span>Play Game</span>
-            
         </div>
         <div class="q-btn" onclick="openProWalletModal('ADD')" style="cursor:pointer;">
             <div class="ico">💳</div>
             <span>Wallet</span>
         </div>
-        <div class="q-btn" onclick="window.open('https:///3333444333', '_blank')">
+        <div class="q-btn" onclick="openSupportModal()">
             <div class="ico">📞</div>
             <span>Support</span>
         </div>
-   
-        <div class="q-btn" onclick="openHistoryModal()">
+        <div class="q-btn" onclick="triggerFinalHistoryModal()">
             <div class="ico">📜</div>
             <span> History </span>
-        </div> </div>
+        </div>
+    </div>
 
-    <!-- Live Result Board -->
     <div class="board">
         <div class="board-head">⚡ LIVE RESULT CHART (TODAY) ⚡</div>
         <table>
@@ -107,33 +95,28 @@
             <tbody id="live-table"></tbody>
         </table>
     </div>
-<!-- होम पेज लाइव रिजल्ट और टाइमिंग बोर्ड -->
-<div style="background:#0f172a; color:white; padding:15px; border-radius:12px; margin:15px 0; border:1px solid #334155;">
-  <h3 style="color:#facc15; margin-top:0; text-align:center;">LIVE MARKET TIMING & RESULT</h3>
-  <div id="home-live-board" style="display:grid; gap:10px;"></div>
-</div>
-    <!-- Bottom Navigation -->
+
+    <div style="background:#0f172a; color:white; padding:15px; border-radius:12px; margin:15px 0; border:1px solid #334155;">
+      <h3 style="color:#facc15; margin-top:0; text-align:center;">LIVE MARKET TIMING & RESULT</h3>
+      <div id="home-live-board" style="display:grid; gap:10px;"></div>
+    </div>
+
     <div class="nav">
         <div class="active">🏠<br>Home</div>
         <div onclick="window.location.href='play.html'" style="cursor:pointer;">🎮<br>Play Game</div>
         <div onclick="window.location.reload()" style="cursor:pointer;">🔄<br>Refresh</div>
-        <div onclick="window.location.href='index.html'" style="color:#ef4444; cursor:pointer;">🚪<br>Logout</div>
+        <div onclick="logout()" style="color:#ef4444; cursor:pointer;">🚪<br>Logout</div>
     </div>
 </div>
 
-<!-- ALL-IN-ONE PLAY GAME MODAL (Saare Game Options Ek Jagah) -->
 <div class="modal" id="play-hub">
     <div class="modal-card">
         <div class="modal-head">
             <h3>🎮 SELECT GAME OPTION</h3>
             <span onclick="closePlayHub()" style="color:#ef4444; font-weight:bold; cursor:pointer; font-size:18px;">✖</span>
         </div>
-
-        <!-- Step 1: Market Chunein -->
         <label>1. Market Chunein (Khelne ke liye):</label>
         <select id="select-market"></select>
-
-        <!-- Step 2: Game Type Chunein -->
         <label>2. Game Type Chunein:</label>
         <div class="mode-tabs">
             <div class="mode-pill active" onclick="selectMode('JODI (00-99)', this)">🔢 JODI (00-99)</div>
@@ -141,21 +124,57 @@
             <div class="mode-pill" onclick="selectMode('BAHAR HARUF (0-9)', this)">➡️ BAHAR HARUF</div>
             <div class="mode-pill" onclick="selectMode('CROSSING', this)">🔀 CROSSING</div>
         </div>
-
-        <!-- Step 3: Number aur Points Daalein -->
         <label id="num-label">3. Jodi Number Daalein (00 se 99):</label>
-        
         <label>4. Demo Points Lagayein:</label>
-        
         <button class="btn-submit" onclick="placeGameBid()">PLACE GAME ENTRY</button>
     </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
-    const phone = localStorage.getItem("Satta King_phone");
+    const firebaseConfig = {
+      apiKey: "AIzaSyCFwRH4kapyvAS2OpfQ7LFRO4vTZSOCC8o",
+      authDomain: "satta-king-bfe89.firebaseapp.com",
+      databaseURL: "https://satta-king-bfe89-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "satta-king-bfe89",
+      storageBucket: "satta-king-bfe89.firebasestorage.app",
+      messagingSenderId: "724647946902",
+      appId: "1:724647946902:web:1b583c0d73a2dd46adb0b7",
+      measurementId: "G-2S6NTHVP9K"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const fbDb = firebase.database();
+
+    const DEFAULT_MARKET_SCHEDULES = [
+      { name: "DESHAWAR",          open: "00:00", close: "04:30", result: "05:00 AM" },
+      { name: "SK MORNING",        open: "08:00", close: "10:30", result: "11:00 AM" },
+      { name: "SHRINAGAR",         open: "09:00", close: "15:15", result: "03:30 PM" },
+      { name: "NEW FARIDABAD",     open: "09:00", close: "14:00", result: "02:15 PM" },
+      { name: "FARIDABAD",         open: "09:00", close: "17:45", result: "06:00 PM" },
+      { name: "MEERUT CITY",       open: "10:00", close: "18:30", result: "06:45 PM" },
+      { name: "GHAZIABAD",         open: "11:00", close: "20:15", result: "08:30 PM" },
+      { name: "SUPER DELHI NIGHT", open: "12:00", close: "20:45", result: "09:00 PM" },
+      { name: "MUNNAAR",           open: "12:00", close: "21:00", result: "09:15 PM" },
+      { name: "KANATAAL",          open: "13:00", close: "21:45", result: "10:00 PM" },
+      { name: "GALI",              open: "14:00", close: "23:15", result: "11:30 PM" }
+    ];
+
+    if (!localStorage.getItem('Satta King_market_schedules')) {
+      localStorage.setItem('Satta King_market_schedules', JSON.stringify(DEFAULT_MARKET_SCHEDULES));
+    }
+
+    const phone = localStorage.getItem("Satta King_phone") || localStorage.getItem("sk_phone");
     if (!phone) window.location.href = "index.html";
+
     function logout() {
         localStorage.removeItem("Satta King_phone");
+        localStorage.removeItem("sk_phone");
+        localStorage.removeItem("isLoggedIn");
         window.location.href = "index.html";
     }
     let currentMode = "JODI (00-99)";
@@ -174,175 +193,135 @@
 
         const lbl = document.getElementById("num-label");
         const inp = document.getElementById("game-num");
-        inp.value = "";
+        if (inp) inp.value = "";
 
         if (mode === "JODI (00-99)") {
             lbl.innerText = "3. Jodi Number Daalein (00 se 99):";
-            inp.placeholder = "Jaise: 67";
-            inp.maxLength = 2;
+            if (inp) { inp.placeholder = "Jaise: 67"; inp.maxLength = 2; }
         } else if (mode.includes("HARUF")) {
             lbl.innerText = "3. Single Haruf Ank Daalein (0 se 9):";
-            inp.placeholder = "Jaise: 5";
-            inp.maxLength = 1;
+            if (inp) { inp.placeholder = "Jaise: 5"; inp.maxLength = 1; }
         } else {
             lbl.innerText = "3. Crossing Ank Daalein (2 se 4 ank):";
-            inp.placeholder = "Jaise: 123";
-            inp.maxLength = 4;
-        }
-    }
-
-    async function loadData() {
-        try {
-            const uRes = await fetch('/api/user/' + encodeURIComponent(phone));
-            const uData = await uRes.json();
-
-            if (uData.user) {
-                document.getElementById("u-name").innerText = uData.user.name || "User";
-                document.getElementById("u-phone").innerText = uData.user.phone || phone;
-                document.getElementById("u-bal").innerText = Number(uData.user.balance || 0).toFixed(2);
-
-                const bids = uData.bids || [];
-                document.getElementById("bids-list").innerHTML = bids.length
-                    ? bids.map(bid => `<div class="h-row"><span>${bid.mode || "Game"}: ${bid.number || "-"}</span><span>${bid.points || 0} PTS</span></div>`).join("")
-                    : "अभी तक कोई गेम नहीं खेला गया है।";
-            }
-
-            const marketsRes = await fetch('/api/markets');
-            const marketsData = await marketsRes.json();
-            const markets = marketsData.markets || [];
-            const marketSelect = document.getElementById("select-market");
-            marketSelect.innerHTML = markets.length
-                ? markets.map(market => `<option value="${market.name || market}">${market.name || market}</option>`).join("")
-                : '<option value="Gali">Gali</option><option value="Disawar">Disawar</option><option value="Faridabad">Faridabad</option><option value="Gaziyabad">Gaziyabad</option>';
-
-            const liveTable = document.getElementById("live-table");
-            liveTable.innerHTML = markets.length
-                ? markets.map(market => {
-                    const name = market.name || market;
-                    const oldNum = market.oldResult || "--";
-                    const newNum = market.newResult || "WAIT";
-                    return `<tr><td>${name}<br><small>${market.time || ""}</small></td><td class="num-ok">${oldNum}</td><td class="${newNum === "WAIT" ? "num-wait" : "num-ok"}">${newNum}</td></tr>`;
-                }).join("")
-                : '<tr><td colspan="3" class="num-wait">कोई लाइव रिजल्ट उपलब्ध नहीं है</td></tr>';
-        } catch (error) {
-            console.error("Dashboard data could not be loaded:", error);
-        }
-    }
-
-    async function placeGameBid() {
-        const numberInput = document.getElementById("game-num");
-        const pointsInput = document.getElementById("game-points");
-        const market = document.getElementById("select-market").value;
-        const number = numberInput.value.trim();
-        const points = Number(pointsInput.value);
-
-        if (!number) {
-            alert("कृपया गेम नंबर दर्ज करें।");
-            numberInput.focus();
-            return;
-        }
-        if (!Number.isFinite(points) || points <= 0) {
-            alert("कृपया वैध पॉइंट्स दर्ज करें।");
-            pointsInput.focus();
-            return;
-        }
-
-        try {
-            const response = await fetch('/api/bid', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone, market, mode: currentMode, number, points })
-            });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.message || "Game entry failed");
-
-            alert(result.message || "Game entry placed successfully!");
-            closePlayHub();
-            numberInput.value = "";
-            pointsInput.value = "";
-            loadData();
-        } catch (error) {
-            alert(error.message);
+            if (inp) { inp.placeholder = "Jaise: 123"; inp.maxLength = 4; }
         }
     }
 
     function openWallet() {
-        alert("Wallet Balance: " + document.getElementById("u-bal").innerText + " PTS");
+        openProWalletModal('WITHDRAW');
     }
-
-    //window.addEventListener('DOMContentLoaded', loadData);
 </script>
 <script>
-    // 1. लॉगिन/साइनअप किए गए यूजर का नाम, नंबर और बैलेंस दिखाना
-   // 1. लॉगिन किए हुए यूज़र का असली नंबर और नंबर-वाइज़ बैलेंस हर सेकंड अपडेट करना
-function syncUserDashboard() {
-  const savedName = localStorage.getItem('Satta King_name');
-  const savedPhone = localStorage.getItem('Satta King_phone');
+    function syncUserDashboard() {
+      const savedName = localStorage.getItem('Satta King_name') || localStorage.getItem('sk_name');
+      const savedPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone');
 
-  if (savedName && document.getElementById('u-name')) {
-    document.getElementById('u-name').innerText = savedName;
-  }
-  if (savedPhone && document.getElementById('u-phone')) {
-    document.getElementById('u-phone').innerText = savedPhone;
-  }
+      if (savedName && document.getElementById('u-name')) {
+        document.getElementById('u-name').innerText = savedName;
+      }
+      if (savedPhone && document.getElementById('u-phone')) {
+        document.getElementById('u-phone').innerText = savedPhone;
+      }
 
-  // सिर्फ़ इसी मोबाइल नंबर का बैलेंस वॉलेट से निकालना
-  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
-  let myBalance = (savedPhone && wallets[savedPhone] !== undefined) ? parseFloat(wallets[savedPhone]) : 0;
+      let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+      let myBalance = (savedPhone && wallets[savedPhone] !== undefined)
+        ? parseFloat(wallets[savedPhone])
+        : (parseFloat(localStorage.getItem('Satta King_balance') || localStorage.getItem('sk_balance')) || 0);
 
-  if (document.getElementById('u-bal')) {
-    document.getElementById('u-bal').innerText = myBalance.toFixed(2);
-  }
-}
+      if (document.getElementById('u-bal')) {
+        document.getElementById('u-bal').innerText = myBalance.toFixed(2);
+      }
+    }
 
-window.onload = syncUserDashboard;
-setInterval(syncUserDashboard, 1000);
+    function startFirebaseLiveSync() {
+      const activePhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone');
+      if (!activePhone) return;
 
-    // 2. Withdraw बटन का नया फंक्शन (एडमिन पैनल से जुड़ा हुआ)
-function openWallet() {
-  let currentBal = parseFloat(document.getElementById('u-bal').innerText) || 0;
-  let amount = prompt("आप कितना पैसा निकालना (Withdraw) चाहते हैं? (उपलब्ध बैलेंस: " + currentBal + " PTS)");
-  if (amount === null) return;
+      fbDb.ref('users/' + activePhone).on('value', (snap) => {
+        if (snap.exists()) {
+          const u = snap.val();
+          if (u.name) {
+            localStorage.setItem('Satta King_name', u.name);
+            localStorage.setItem('sk_name', u.name);
+          }
+          syncUserDashboard();
+        }
+      }, (err) => console.warn('Firebase user listener warning:', err));
 
-  let walletAmt = parseFloat(amount);
-  if (isNaN(walletAmt) || walletAmt <= 0) {
-    return alert("कृपया सही राशि दर्ज करें!");
-  }
-  if (walletAmt > currentBal) {
-    return alert("आपके वॉलेट में पर्याप्त बैलेंस नहीं है!");
-  }
+      fbDb.ref('wallets/' + activePhone).on('value', (snap) => {
+        if (snap.exists()) {
+          const val = parseFloat(snap.val() || 0);
+          let w1 = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
+          let w2 = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+          w1[activePhone] = val;
+          w2[activePhone] = val;
+          localStorage.setItem('Satta King_user_wallets', JSON.stringify(w1));
+          localStorage.setItem('sk_user_wallets', JSON.stringify(w2));
+          localStorage.setItem('Satta King_balance', val.toFixed(2));
+          localStorage.setItem('Satta King_user_balance', val.toFixed(2));
+          localStorage.setItem('sk_balance', val.toFixed(2));
+          localStorage.setItem('sk_user_balance', val.toFixed(2));
+          syncUserDashboard();
+        }
+      }, (err) => console.warn('Firebase wallet listener warning:', err));
 
-  let upiId = prompt("पेमेंट पाने के लिए अपना UPI ID या PhonePe/GPay नंबर डालें:");
-  if (!upiId || upiId.trim().length < 5) {
-    return alert("कृपया सही UPI ID या मोबाइल नंबर डालें!");
-  }
+      fbDb.ref('marketSchedules').on('value', (snap) => {
+        if (snap.exists() && Array.isArray(snap.val())) {
+          localStorage.setItem('Satta King_market_schedules', JSON.stringify(snap.val()));
+          renderHomeLiveBoard();
+        }
+      }, (err) => console.warn('Firebase schedules listener warning:', err));
 
-  // कस्टमर के वॉलेट से तुरंत पॉइंट्स काटना
-  let newBal = (currentBal - walletAmt).toFixed(2);
-  localStorage.setItem('Satta King_balance', newBal);
-  localStorage.setItem('Satta King_user_balance', newBal);
-  document.getElementById('u-bal').innerText = newBal;
+      fbDb.ref('declaredResults').on('value', (snap) => {
+        const results = snap.exists() ? snap.val() : {};
+        localStorage.setItem('Satta King_declared_results', JSON.stringify(results));
+        renderHomeLiveBoard();
+      }, (err) => console.warn('Firebase results listener warning:', err));
 
-  // यूज़र की जानकारी निकालना
-  const userName = localStorage.getItem('Satta King_name') || document.getElementById('u-name')?.innerText || "User";
-  const userPhone = localStorage.getItem('Satta King_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
+      fbDb.ref('bets').on('value', (snap) => {
+        if (snap.exists()) {
+          const obj = snap.val() || {};
+          const list = Object.values(obj).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          localStorage.setItem('Satta King_history', JSON.stringify(list));
+          renderTwoDayBidsBox();
+        }
+      }, (err) => console.warn('Firebase bets listener warning:', err));
 
-  // Withdraw रिक्वेस्ट को एडमिन पैनल के लिए सेव करना
-  let withdrawRequests = JSON.parse(localStorage.getItem('Satta King_withdraw_requests')) || [];
-  withdrawRequests.unshift({
-    id: Date.now(),
-    name: userName,
-    phone: userPhone,
-    amount: walletAmt,
-    upi: upiId.trim(),
-    status: "PENDING",
-    time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })
-  });
+      fbDb.ref('depositRequests').on('value', (snap) => {
+        if (snap.exists()) {
+          const list = Object.values(snap.val() || {}).sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem('Satta King_deposit_requests', JSON.stringify(list));
+          localStorage.setItem('sk_deposit_requests', JSON.stringify(list));
+        }
+      }, (err) => console.warn('Firebase deposits listener warning:', err));
 
-  localStorage.setItem('sk_withdraw_requests', JSON.stringify(withdrawRequests));
-  alert("₹" + walletAmt + " की Withdraw रिक्वेस्ट एडमिन को भेज दी गई है! जल्द ही आपके UPI (" + upiId.trim() + ") पर पेमेंट भेज दी जाएगी।");
-}
-// 1. 2 दिन (48 घंटे) से पुरानी हिस्ट्री को अपने आप साफ़ करना
+      fbDb.ref('withdrawRequests').on('value', (snap) => {
+        if (snap.exists()) {
+          const list = Object.values(snap.val() || {}).sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem('Satta King_withdraw_requests', JSON.stringify(list));
+          localStorage.setItem('sk_withdraw_requests', JSON.stringify(list));
+        }
+      }, (err) => console.warn('Firebase withdraws listener warning:', err));
+
+      fbDb.ref('supportChats').on('value', (snap) => {
+        if (snap.exists()) {
+          const list = Object.values(snap.val() || {}).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+          localStorage.setItem('sk_support_chats', JSON.stringify(list));
+          const modal = document.getElementById('custSupportModal');
+          if (modal && modal.style.display === 'flex' && typeof loadCustomerChat === 'function') {
+            loadCustomerChat();
+          }
+        }
+      }, (err) => console.warn('Firebase chats listener warning:', err));
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      syncUserDashboard();
+      startFirebaseLiveSync();
+      renderHomeLiveBoard();
+    });
+    setInterval(syncUserDashboard, 1000);
+
 function autoCleanTwoDaysHistory() {
   const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
   const now = Date.now();
@@ -358,14 +337,12 @@ function autoCleanTwoDaysHistory() {
   }
 }
 
-// 2. लाइन 114 के 'bids-list' बॉक्स के अंदर पिछले 2 दिन की हिस्ट्री (WIN / LOSS / PENDING) दिखाना
 function renderTwoDayBidsBox() {
   autoCleanTwoDaysHistory();
-
   const listBox = document.getElementById('bids-list');
   if (!listBox) return;
 
-  const uPhone = localStorage.getItem('Satta King_phone');
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone');
   const allHistory = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   const myBets = allHistory.filter(b => !uPhone || b.user === uPhone || b.user === "Guest User");
 
@@ -376,16 +353,16 @@ function renderTwoDayBidsBox() {
 
   let html = "";
   myBets.forEach(b => {
-    let badgeBg = "#eab308"; // PENDING (पीला)
+    let badgeBg = "#eab308";
     let badgeColor = "#000";
     let statusText = "PENDING";
 
     if (b.status === "WIN") {
-      badgeBg = "#22c55e"; // WIN (हरा)
+      badgeBg = "#22c55e";
       badgeColor = "#fff";
       statusText = `WIN (+${b.winAmt} PTS)`;
     } else if (b.status === "LOSS") {
-      badgeBg = "#ef4444"; // LOSS (लाल)
+      badgeBg = "#ef4444";
       badgeColor = "#fff";
       statusText = "LOSS";
     }
@@ -406,11 +383,9 @@ function renderTwoDayBidsBox() {
   listBox.innerHTML = html;
 }
 
-// पेज खुलते ही और हर 5 सेकंड में हिस्ट्री बॉक्स को लाइव अपडेट करना
 renderTwoDayBidsBox();
 setInterval(renderTwoDayBidsBox, 5000);
 </script>
-<!-- Add Money Wallet Modal -->
 <div id="add-money-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:999; padding:12px;">
     <div style="background:#1e293b; padding:20px; border-radius:12px; width:100%; max-width:360px; border:2px solid #22c55e; color:white; text-align:center;">
         
@@ -419,14 +394,12 @@ setInterval(renderTwoDayBidsBox, 5000);
             <span onclick="closeAddMoney()" style="color:#ef4444; font-weight:bold; font-size:20px; cursor:pointer;">✖</span>
         </div>
 
-        <!-- आपकी UPI डिटेल -->
         <div style="background:#0f172a; padding:10px; border-radius:8px; margin-bottom:12px; border:1px dashed #facc15;">
             <p style="font-size:12px; color:#cbd5e1; margin-bottom:4px;">नीचे दी गई UPI ID पर पेमेंट करें:</p>
             <div style="font-size:15px; font-weight:bold; color:#facc15;" id="admin-upi">skRoyal@upi</div>
             <button type="button" onclick="copyUPI()" style="margin-top:6px; background:#334155; color:white; border:none; padding:4px 10px; border-radius:4px; font-size:11px; cursor:pointer;">📋 Copy UPI ID</button>
         </div>
 
-        <!-- शॉर्टकट राशि बटन -->
         <div style="display:flex; gap:6px; margin-bottom:10px;">
             <button type="button" onclick="setAmt(100)" style="flex:1; padding:6px; background:#334155; color:white; border:none; border-radius:5px; cursor:pointer;">+₹100</button>
             <button type="button" onclick="setAmt(500)" style="flex:1; padding:6px; background:#334155; color:white; border:none; border-radius:5px; cursor:pointer;">+₹500</button>
@@ -467,7 +440,6 @@ setInterval(renderTwoDayBidsBox, 5000);
             alert("कृपया 12-अंकों का UTR / Ref नंबर दर्ज करें।");
             return;
         }
-        // यहाँ पेमेंट वेरिफिकेशन और बैलेंस अपडेट का लॉजिक आएगा
         let currentBal = parseFloat(document.getElementById('u-bal').innerText) || 0;
         let newBal = (currentBal + amt).toFixed(2);
         localStorage.setItem('Satta King_balance', newBal);
@@ -479,10 +451,10 @@ setInterval(renderTwoDayBidsBox, 5000);
 <script>
 function renderHomeLiveBoard() {
   const board = document.getElementById('home-live-board');
+  const liveTable = document.getElementById('live-table');
   if (!board) return;
 
-  // play.html से टाइमिंग और रिजल्ट उठाना
-  const schedules = JSON.parse(localStorage.getItem('Satta King_market_schedules')) || [];
+  const schedules = JSON.parse(localStorage.getItem('Satta King_market_schedules')) || DEFAULT_MARKET_SCHEDULES;
   const declaredResults = JSON.parse(localStorage.getItem('Satta King_declared_results')) || {};
   
   const now = new Date();
@@ -494,14 +466,22 @@ function renderHomeLiveBoard() {
   }
 
   let html = "";
+  let tableHtml = "";
   schedules.forEach(m => {
     const [oh, om] = m.open.split(':').map(Number);
     const [ch, cm] = m.close.split(':').map(Number);
     const isOpen = currentMins >= (oh * 60 + om) && currentMins < (ch * 60 + cm);
 
-    // अगर रिजल्ट घोषित हो चुका है तो वह दिखेगा, वरना '--' दिखेगा
     const resRum = declaredResults[m.name];
-    const resNum = resRum ? (typeof resRum === 'object' ? resRum.number : resRum) : "--";
+    const resNum = resRum ? (typeof resRum === 'object' ? (resRum.number || resRum.newResult || "--") : resRum) : "--";
+    const oldNum = (resRum && typeof resRum === 'object' && resRum.oldResult) ? resRum.oldResult : "--";
+
+    tableHtml += `
+      <tr>
+        <td><b>${m.name}</b><br><small style="color:#94a3b8;">${m.result || m.close}</small></td>
+        <td class="num-ok">${oldNum}</td>
+        <td class="${resNum === '--' ? 'num-wait' : 'num-ok'}">${resNum === '--' ? 'WAIT' : resNum}</td>
+      </tr>`;
 
     html += `
       <div style="background:#1e293b; padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; border-left:4px solid ${isOpen ? '#22c55e' : '#ef4444'};">
@@ -519,21 +499,19 @@ function renderHomeLiveBoard() {
       </div>`;
   });
 
+  if (liveTable) liveTable.innerHTML = tableHtml;
   board.innerHTML = html;
 }
 
 renderHomeLiveBoard();
 setInterval(renderHomeLiveBoard, 10000);
 </script>
-<!-- HISTORY पॉप-अप बॉक्स (सिर्फ़ History बटन पर क्लिक करने पर खुलेगा) -->
 <div id="openHistoryModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.88); z-index:99999; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:18px; border-radius:14px; width:92%; max-width:440px; max-height:82vh; overflow-y:auto; font-family:sans-serif; border:2px solid #facc15;">
-    
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
       <h3 style="margin:0; color:#facc15; font-size:17px;">📋 MY 2-DAY BET HISTORY</h3>
       <button type="button" onclick="document.getElementById('openHistoryModal').style.display='none'" style="background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">X</button>
     </div>
-
     <div id="modal-history-list"></div>
   </div>
 </div>
@@ -543,13 +521,12 @@ function openHistoryModal() {
   const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
   const now = Date.now();
 
-  // 2 दिन से पुरानी हिस्ट्री साफ़ करना
   let history = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   history = history.filter(item => !item.createdAt || (now - item.createdAt) < TWO_DAYS_MS);
   localStorage.setItem('Satta King_history', JSON.stringify(history));
 
   const modalList = document.getElementById('modal-history-list');
-  const uPhone = localStorage.getItem('Satta King_phone');
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone');
   const myBets = history.filter(b => !uPhone || b.user === uPhone || b.user === "Guest User");
 
   if (myBets.length === 0) {
@@ -559,7 +536,7 @@ function openHistoryModal() {
     myBets.forEach(b => {
       let badgeBg = b.status === "WIN" ? "#22c55e" : (b.status === "LOSS" ? "#ef4444" : "#eab308");
       let badgeColor = b.status === "PENDING" || !b.status ? "#000" : "#fff";
-      let statusText = b.status === "WIN" ? `WIN (+${b.winAmt} PTS)` : (b.status === "LOSS" ? "LOSS" : "PENDING");
+      let statusText = b.status === "WIN" ? `WIN (+${b.winAmt} PTS)` : (b.status === "LOSS" ? "LOSS" : (b.status || "PENDING"));
 
       html += `
         <div style="background:#0f172a; padding:12px; border-radius:8px; margin-bottom:10px; border-left:4px solid ${badgeBg}; display:flex; justify-content:space-between; align-items:center;">
@@ -576,43 +553,32 @@ function openHistoryModal() {
     modalList.innerHTML = html;
   }
 
-  document.getElementById('userHistoryModal').style.display = 'flex';
+  document.getElementById('openHistoryModal').style.display = 'flex';
 }
 </script>
-<!-- ============================================================ -->
-<!-- मास्टर HISTORY पॉप-अप (किसी भी क्लिक पर 100% खुलेगा) -->
-<!-- ============================================================ -->
+
 <div id="finalHistoryModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:999999; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:18px; border-radius:14px; width:92%; max-width:440px; max-height:82vh; overflow-y:auto; font-family:sans-serif; border:2px solid #facc15; box-shadow:0 10px 30px rgba(0,0,0,0.8);">
-    
-    <!-- हेडर -->
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
       <h3 style="margin:0; color:#facc15; font-size:17px;">📋 MY 2-DAY BET HISTORY</h3>
       <button type="button" onclick="document.getElementById('finalHistoryModal').style.display='none'" style="background:#ef4444; color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:15px;">X</button>
     </div>
-
-    <!-- पिछले 2 दिन की हिस्ट्री लिस्ट -->
     <div id="final-history-content"></div>
-
   </div>
 </div>
 
 <script>
-// 1. होम पेज पर सीधे दिखने वाले पुराने History बॉक्स को तुरंत छुपाना
 function triggerFinalHistoryModal() {
     const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
     const now = Date.now();
-    const uPhone = localStorage.getItem('Satta King_phone');
+    const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone');
 
-    // 1. तीनों जगहों से डेटा निकालें (Bet, Deposit, Withdraw)
     let bets = JSON.parse(localStorage.getItem('Satta King_history')) || [];
-    let deposits = JSON.parse(localStorage.getItem('Satta King_deposit_requests')) || [];
-    let withdraws = JSON.parse(localStorage.getItem('Satta King_withdraw_requests')) || [];
+    let deposits = JSON.parse(localStorage.getItem('Satta King_deposit_requests')) || JSON.parse(localStorage.getItem('sk_deposit_requests')) || [];
+    let withdraws = JSON.parse(localStorage.getItem('Satta King_withdraw_requests')) || JSON.parse(localStorage.getItem('sk_withdraw_requests')) || [];
 
-    // 2. सब को एक ही फॉर्मेट में बदलकर एक लिस्ट में जोड़ें
     let allHistory = [];
 
-    // बेट्स जोड़ें
     bets.forEach(item => {
         if (!item.createdAt || (now - item.createdAt) < TWO_DAYS_MS) {
             if (!uPhone || item.user === uPhone || item.user === "Guest User") {
@@ -621,7 +587,6 @@ function triggerFinalHistoryModal() {
         }
     });
 
-    // डिपॉज़िट जोड़ें
     deposits.forEach(item => {
         if (!item.id || (now - item.id) < TWO_DAYS_MS) {
             if (!uPhone || item.phone === uPhone) {
@@ -630,7 +595,6 @@ function triggerFinalHistoryModal() {
         }
     });
 
-    // विड्रॉ जोड़ें
     withdraws.forEach(item => {
         if (!item.id || (now - item.id) < TWO_DAYS_MS) {
             if (!uPhone || item.phone === uPhone) {
@@ -639,7 +603,6 @@ function triggerFinalHistoryModal() {
         }
     });
 
-    // 3. समय के अनुसार नई एंट्री को सबसे ऊपर रखें
     allHistory.sort((a, b) => b.sortTime - a.sortTime);
 
     const contentBox = document.getElementById('final-history-content');
@@ -648,10 +611,9 @@ function triggerFinalHistoryModal() {
     } else {
         let html = "";
         allHistory.forEach(item => {
-            // स्टेटस के अनुसार रंग तय करें
-            let badgeBg = "#f59e0b"; // PENDING (पीला)
-            if (item.status === "WIN" || item.status === "APPROVED" || item.status === "SUCCESS" || item.status === "SUCCESSFUL") badgeBg = "#22c55e"; // हरा
-            if (item.status === "LOSS" || item.status === "REJECTED") badgeBg = "#ef4444"; // लाल
+            let badgeBg = "#f59e0b";
+            if (item.status === "WIN" || item.status === "APPROVED" || item.status === "SUCCESS" || item.status === "SUCCESSFUL") badgeBg = "#22c55e";
+            if (item.status === "LOSS" || item.status === "REJECTED") badgeBg = "#ef4444";
 
             let badgeColor = (item.status === "PENDING") ? "#000" : "#fff";
             let statusText = item.status || "SUCCESSFUL";
@@ -668,7 +630,7 @@ function triggerFinalHistoryModal() {
                 details = `राशि: <b style="color:#ef4444;">-₹${item.amount}</b> | UPI: ${item.upi}`;
             } else {
                 title = `${item.market} (${item.game})`;
-                details = `नंबर: <b>${item.number}</b> | बेट: ₹${item.amount}`;
+                details = `नंबर: <b>${item.numbers || item.number || '-'}</b> | बेट: ₹${item.amount}`;
             }
 
             html += `
@@ -688,11 +650,10 @@ function triggerFinalHistoryModal() {
 
     document.getElementById('finalHistoryModal').style.display = 'flex';
 }
-// 3. History बटन, उसके आइकन या टेक्स्ट—कहीं भी क्लिक होने पर तुरंत पकड़ना
+
 document.addEventListener('click', function(e) {
   const clickedBtn = e.target.closest('.q-btn, button, a, div');
   if (clickedBtn && clickedBtn.innerText && clickedBtn.innerText.trim().toUpperCase().includes('HISTORY')) {
-    // अगर पॉप-अप के अंदर क्लिक नहीं हुआ है, तभी खोलें
     if (!clickedBtn.closest('#finalHistoryModal')) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -701,98 +662,68 @@ document.addEventListener('click', function(e) {
   }
 }, true);
 </script>
-<!-- ========================================================================= -->
-<!-- 1. MASTER WALLET MODAL (Add Money + Withdraw दोनों एक साथ) -->
-<!-- ========================================================================= -->
+
 <div id="masterWalletModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:999999; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:20px; border-radius:14px; width:92%; max-width:410px; font-family:sans-serif; border:2px solid #facc15; box-shadow:0 10px 30px rgba(0,0,0,0.8); text-align:center;">
-    
-    <!-- हेडर -->
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:15px;">
       <h3 style="margin:0; color:#facc15; font-size:18px;">💳 MY WALLET</h3>
       <button type="button" onclick="closeMasterWallet()" style="background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">X</button>
     </div>
-
-    <!-- उपलब्ध बैलेंस -->
     <div style="background:#0f172a; padding:14px; border-radius:10px; margin-bottom:18px; border:1px solid #334155;">
       <div style="font-size:12px; color:#94a3b8;">उपलब्ध बैलेंस (Available Points)</div>
       <div style="font-size:28px; font-weight:bold; color:#22c55e; margin-top:4px;"><span id="mw-balance-display">0.00</span> PTS</div>
     </div>
-
-    <!-- Add Money और Withdraw बटन -->
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
       <button type="button" onclick="openQrAddMoneyModal()" style="background:linear-gradient(135deg, #22c55e, #15803d); color:white; font-weight:bold; font-size:15px; padding:14px 10px; border:none; border-radius:10px; cursor:pointer; box-shadow:0 4px 12px rgba(34,197,94,0.35);">
         ➕ Add Money<br><span style="font-size:11px; font-weight:normal;">(पैसे जोड़ें)</span>
       </button>
-
       <button type="button" onclick="triggerWithdrawFromWallet()" style="background:linear-gradient(135deg, #3b82f6, #1d4ed8); color:white; font-weight:bold; font-size:15px; padding:14px 10px; border:none; border-radius:10px; cursor:pointer; box-shadow:0 4px 12px rgba(59,130,246,0.35);">
         💸 Withdraw<br><span style="font-size:11px; font-weight:normal;">(पैसे निकालें)</span>
       </button>
     </div>
-
   </div>
 </div>
 
-<!-- ========================================================================= -->
-<!-- 2. ADD MONEY MODAL (ऑटोमैटिक QR कोड + UPI कॉपी बटन + 12-अंक UTR के साथ) -->
-<!-- ========================================================================= -->
 <div id="qrAddMoneyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999999; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:20px; border-radius:14px; width:92%; max-width:410px; max-height:90vh; overflow-y:auto; font-family:sans-serif; border:2px solid #22c55e; box-shadow:0 10px 30px rgba(0,0,0,0.8); text-align:center;">
-    
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
       <h3 style="margin:0; color:#22c55e; font-size:17px;">➕ ADD MONEY (QR & UPI)</h3>
       <button type="button" onclick="closeQrAddMoneyModal()" style="background:#ef4444; color:white; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">X</button>
     </div>
-
     <p style="font-size:12px; color:#cbd5e1; margin:0 0 10px 0;">नीचे दिए गए QR कोड को स्कैन करें या UPI ID कॉपी करके पेमेंट करें:</p>
-
-    <!-- आपका QR कोड (अपने आप आपकी UPI ID से जनरेट होगा) -->
     <div style="background:white; padding:10px; border-radius:10px; display:inline-block; margin-bottom:10px;">
       <img id="dynamic-upi-qr" src="" alt="UPI QR Code" style="width:165px; height:165px; display:block;">
     </div>
-
-    <!-- UPI ID और एक-क्लिक कॉपी बटन -->
     <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px dashed #facc15; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
       <span id="display-admin-upi" style="color:#facc15; font-weight:bold; font-size:14px; font-family:monospace;">yourupi@okaxis</span>
       <button type="button" onclick="copyAdminUpi()" style="background:#facc15; color:#000; border:none; padding:6px 12px; border-radius:6px; font-weight:bold; font-size:12px; cursor:pointer;">📋 COPY UPI</button>
     </div>
-
-    <!-- राशि और 12-अंकों का UTR डालने का फॉर्म -->
     <div style="text-align:left;">
       <label style="font-size:13px; color:#cbd5e1;">1. जमा की गई राशि (₹):</label>
       <input type="number" id="new-deposit-amt" min="1" placeholder="उदाहरण: 200, 500, 1000" style="width:100%; padding:10px; margin:6px 0 12px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px;">
-
       <label style="font-size:13px; color:#cbd5e1;">2. 12-अंकों का UTR / Ref नंबर:</label>
       <input type="text" id="new-deposit-utr" maxlength="12" placeholder="12 अंकों का UTR नंबर डालें" style="width:100%; padding:10px; margin:6px 0 14px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px; font-family:monospace;">
     </div>
-
     <button type="button" onclick="submitNewDepositRequest()" style="width:100%; background:#22c55e; color:white; font-weight:bold; font-size:16px; padding:12px; border:none; border-radius:8px; cursor:pointer;">
       ✔ पेमेंट सबमिट करें (SUBMIT)
     </button>
-
   </div>
 </div>
 
-<!-- ========================================================================= -->
-<!-- 3. JAVASCRIPT (WHATSAPP SUPPORT + WALLET + QR + ADMIN APPROVAL SYNC) -->
-<!-- ========================================================================= -->
 <script>
-// 👇 यहाँ अपना असली WhatsApp नंबर और UPI ID लिखें 👇
-const MY_WHATSAPP_NUMBER = "918826497354"; // 91 के साथ अपना नंबर लिखें
-const MY_ADMIN_UPI_ID    = "8826497354@ybl"; // यहाँ अपनी असली UPI ID लिखें
+const MY_WHATSAPP_NUMBER = "918826497354";
+const MY_ADMIN_UPI_ID    = "8826497354@ybl";
 
-// पेज लोड होते ही QR कोड और UPI ID तैयार करना
 (function setupUpiAndQr() {
   const upiTextEl = document.getElementById('display-admin-upi');
   const qrImgEl = document.getElementById('dynamic-upi-qr');
   if (upiTextEl) upiTextEl.innerText = MY_ADMIN_UPI_ID;
   if (qrImgEl) {
     const upiLink = `upi://pay?pa=${encodeURIComponent(MY_ADMIN_UPI_ID)}&pn=SattaKing&cu=INR`;
-    qrImgEl.src = `https://qrserver.com{encodeURIComponent(upiLink)}`;
+    qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=165x165&data=${encodeURIComponent(upiLink)}`;
   }
 })();
 
-// UPI ID कॉपी करने का बटन
 function copyAdminUpi() {
   navigator.clipboard.writeText(MY_ADMIN_UPI_ID).then(() => {
     alert("UPI ID कॉपी हो गई है: " + MY_ADMIN_UPI_ID);
@@ -801,7 +732,6 @@ function copyAdminUpi() {
   });
 }
 
-// Wallet पॉप-अप खोलना और बंद करना
 function openMasterWallet() {
   const balEl = document.getElementById('u-bal');
   const currentBal = balEl ? balEl.innerText : (localStorage.getItem('sk_user_balance') || "0.00");
@@ -813,7 +743,6 @@ function closeMasterWallet() {
   document.getElementById('masterWalletModal').style.display = 'none';
 }
 
-// Add Money QR पॉप-अप खोलना और बंद करना
 function openQrAddMoneyModal() {
   closeMasterWallet();
   document.getElementById('qrAddMoneyModal').style.display = 'flex';
@@ -823,7 +752,6 @@ function closeQrAddMoneyModal() {
   document.getElementById('qrAddMoneyModal').style.display = 'none';
 }
 
-// Add Money रिक्वेस्ट को एडमिन पैनल (USER DATA.HTML) में भेजना
 function submitNewDepositRequest() {
   const amt = parseFloat(document.getElementById('new-deposit-amt').value);
   const utr = document.getElementById('new-deposit-utr').value.trim();
@@ -835,11 +763,10 @@ function submitNewDepositRequest() {
     return alert("कृपया 12-अंकों का सही UTR / Ref नंबर दर्ज करें!");
   }
 
-  const userName = localStorage.getItem('sk_name') || document.getElementById('u-name')?.innerText || "User";
-  const userPhone = localStorage.getItem('sk_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
+  const userName = localStorage.getItem('Satta King_name') || localStorage.getItem('sk_name') || document.getElementById('u-name')?.innerText || "User";
+  const userPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
 
-  let depositRequests = JSON.parse(localStorage.getItem('sk_deposit_requests')) || [];
-  depositRequests.unshift({
+  const reqObj = {
     id: Date.now(),
     name: userName,
     phone: userPhone,
@@ -847,9 +774,15 @@ function submitNewDepositRequest() {
     utr: utr,
     status: "PENDING",
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })
-  });
+  };
 
+  let depositRequests = JSON.parse(localStorage.getItem('sk_deposit_requests')) || [];
+  depositRequests.unshift(reqObj);
   localStorage.setItem('sk_deposit_requests', JSON.stringify(depositRequests));
+  localStorage.setItem('Satta King_deposit_requests', JSON.stringify(depositRequests));
+
+  fbDb.ref('depositRequests/' + reqObj.id).set(reqObj).catch(err => console.warn('Firebase deposit error:', err));
+
   alert(`₹${amt} की पेमेंट रिक्वेस्ट एडमिन को भेज दी गई है!\nUTR वेरीफाई होते ही आपके खाते में पॉइंट्स जुड़ जाएंगे।`);
 
   document.getElementById('new-deposit-amt').value = "";
@@ -857,34 +790,24 @@ function submitNewDepositRequest() {
   closeQrAddMoneyModal();
 }
 
-// Wallet के अंदर से Withdraw खोलना
 function triggerWithdrawFromWallet() {
   closeMasterWallet();
-  if (typeof openWallet === 'function') {
-    openWallet();
-  }
+  openProWalletModal('WITHDRAW');
 }
-
 </script>
-<!-- ========================================================================= -->
-<!-- 1. IN-APP WALLET MODAL (Add Money + QR + UPI + Withdraw एक ही विंडो में) -->
-<!-- ========================================================================= -->
+
 <div id="proWalletModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999999; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:20px; border-radius:16px; width:92%; max-width:410px; max-height:90vh; overflow-y:auto; font-family:sans-serif; border:2px solid #facc15; box-shadow:0 15px 35px rgba(0,0,0,0.85);">
-    
-    <!-- टॉप हेडर -->
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:14px;">
       <h3 style="margin:0; color:#facc15; font-size:18px;">💳 MY WALLET & BANKING</h3>
       <button type="button" onclick="closeProWallet()" style="background:#ef4444; color:white; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">X</button>
     </div>
 
-    <!-- उपलब्ध बैलेंस कार्ड -->
     <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:14px; border-radius:12px; margin-bottom:16px; border:1px solid #38bdf8; text-align:center;">
       <div style="font-size:12px; color:#93c5fd;">उपलब्ध पॉइंट्स (Available Balance)</div>
       <div style="font-size:28px; font-weight:bold; color:#facc15; margin-top:4px;"><span id="pro-wallet-bal">0.00</span> PTS</div>
     </div>
 
-    <!-- टैब बटन (Add Money और Withdraw दोनों एक साथ) -->
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; background:#0f172a; padding:5px; border-radius:10px;">
       <button type="button" id="tab-btn-add" onclick="switchWalletTab('ADD')" style="background:#22c55e; color:white; font-weight:bold; padding:10px; border:none; border-radius:8px; cursor:pointer; font-size:14px;">
         ➕ Add Money
@@ -894,60 +817,44 @@ function triggerWithdrawFromWallet() {
       </button>
     </div>
 
-    <!-- सेक्शन A: ADD MONEY (QR कोड + UPI कॉपी + UTR फॉर्म) -->
     <div id="wallet-sec-add" style="text-align:center;">
       <p style="font-size:12px; color:#cbd5e1; margin:0 0 10px 0;">QR स्कैन करें या UPI ID कॉपी करके पेमेंट भेजें:</p>
-
       <div style="background:white; padding:8px; border-radius:10px; display:inline-block; margin-bottom:10px;">
         <img id="pro-upi-qr" src="" alt="QR Code" style="width:150px; height:150px; display:block;">
       </div>
-
       <div style="background:#0f172a; padding:9px 12px; border-radius:8px; border:1px dashed #facc15; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <span id="pro-upi-text" style="color:#facc15; font-weight:bold; font-size:13px; font-family:monospace;">yourupi@ybl</span>
         <button type="button" onclick="copyProUpi()" style="background:#facc15; color:#000; border:none; padding:5px 10px; border-radius:5px; font-weight:bold; font-size:11px; cursor:pointer;">📋 COPY</button>
       </div>
-
       <div style="text-align:left;">
         <label style="font-size:12px; color:#94a3b8;">1. जमा की गई राशि (₹):</label>
         <input type="number" id="pro-add-amt" min="1" placeholder="राशि लिखें (जैसे 200, 500)" style="width:100%; padding:10px; margin:5px 0 10px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px;">
-
         <label style="font-size:12px; color:#94a3b8;">2. 12-अंकों का UTR / Ref नंबर:</label>
         <input type="text" id="pro-add-utr" maxlength="12" placeholder="12 अंकों का UTR नंबर डालें" style="width:100%; padding:10px; margin:5px 0 14px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px; font-family:monospace;">
       </div>
-
       <button type="button" onclick="submitProAddMoney()" style="width:100%; background:#22c55e; color:white; font-weight:bold; font-size:15px; padding:12px; border:none; border-radius:8px; cursor:pointer;">
         ✔ पेमेंट रिक्वेस्ट भेजें
       </button>
     </div>
 
-    <!-- सेक्शन B: WITHDRAW (ऐप के अंदर निकासी फॉर्म) -->
     <div id="wallet-sec-withdraw" style="display:none; text-align:left;">
       <p style="font-size:12px; color:#93c5fd; margin:0 0 12px 0; text-align:center;">अपने जीते हुए पॉइंट्स सीधे अपने UPI या बैंक खाते में निकालें:</p>
-
       <label style="font-size:12px; color:#94a3b8;">1. निकालने की राशि (PTS / ₹):</label>
       <input type="number" id="pro-wd-amt" min="1" placeholder="राशि डालें (जैसे 100, 500)" style="width:100%; padding:10px; margin:5px 0 12px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px;">
-
       <label style="font-size:12px; color:#94a3b8;">2. आपका UPI ID या PhonePe / GPay नंबर:</label>
       <input type="text" id="pro-wd-upi" placeholder="उदाहरण: 9876543210@ybl या मोबाइल नंबर" style="width:100%; padding:10px; margin:5px 0 14px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px;">
-
       <button type="button" onclick="submitProWithdraw()" style="width:100%; background:#3b82f6; color:white; font-weight:bold; font-size:15px; padding:12px; border:none; border-radius:8px; cursor:pointer;">
         💸 पैसे निकालें (WITHDRAW NOW)
       </button>
     </div>
-
   </div>
 </div>
 
-<!-- ========================================================================= -->
-<!-- 2. JAVASCRIPT (WHATSAPP SUPPORT + LOCATION CAPTURE + AUTO ADMIN MESSAGE) -->
-<!-- ========================================================================= -->
 <script>
-// 👇 यहाँ अपना असली WhatsApp नंबर और UPI ID डालें 👇
 const ADMIN_WHATSAPP_NO = "918826497354"; 
 const ADMIN_PAYMENT_UPI = "8826497354@ybl"; 
 let userLiveLocationText = "Location Pending...";
 
-// यूज़र की लोकेशन ट्रैक करना (GPS / ब्राउज़र से)
 function captureUserLocation() {
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(
@@ -958,21 +865,20 @@ function captureUserLocation() {
         localStorage.setItem('sk_user_location', userLiveLocationText);
       },
       () => {
-        userLiveLocationText = "indion (GPS Off)";
+        userLiveLocationText = "india (GPS Off)";
       }
     );
   }
 }
 captureUserLocation();
 
-// QR कोड और UPI सेट करना
 (function initProWallet() {
   const upiEl = document.getElementById('pro-upi-text');
   const qrEl = document.getElementById('pro-upi-qr');
   if (upiEl) upiEl.innerText = ADMIN_PAYMENT_UPI;
   if (qrEl) {
     const uri = `upi://pay?pa=${encodeURIComponent(ADMIN_PAYMENT_UPI)}&pn=SattaKing&cu=INR`;
-    qrEl.src = `https://qrserver.com{encodeURIComponent(uri)}`;
+    qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(uri)}`;
   }
 })();
 
@@ -1014,23 +920,23 @@ function closeProWallet() {
   document.getElementById('proWalletModal').style.display = 'none';
 }
 
-// एडमिन के लिए ऑटो-मैसेज और लोकेशन लॉग भेजना
 function pushAdminAutoAlert(msgText, userName, userPhone) {
   const loc = localStorage.getItem('sk_user_location') || userLiveLocationText;
-  let adminAlerts = JSON.parse(localStorage.getItem('sk_admin_auto_messages')) || [];
-  adminAlerts.unshift({
+  const alertObj = {
     id: Date.now(),
     user: `${userName} (${userPhone})`,
     message: msgText,
     location: loc,
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
     isNew: true
-  });
+  };
+  let adminAlerts = JSON.parse(localStorage.getItem('sk_admin_auto_messages')) || [];
+  adminAlerts.unshift(alertObj);
   localStorage.setItem('sk_admin_auto_messages', JSON.stringify(adminAlerts));
+
+  fbDb.ref('adminAlerts/' + alertObj.id).set(alertObj).catch(err => console.warn('Firebase alert error:', err));
 }
 
-// Add Money सबमिट करना
-// Add Money सबमिट करना
 function submitProAddMoney() {
   const amt = parseFloat(document.getElementById('pro-add-amt').value);
   const utr = document.getElementById('pro-add-utr').value.trim();
@@ -1038,12 +944,11 @@ function submitProAddMoney() {
   if (isNaN(amt) || amt <= 0) return alert("कृपया सही राशि डालें!");
   if (utr.length !== 12 || isNaN(utr)) return alert("कृपया 12-अंकों का सही UTR नंबर डालें!");
 
-  const userName = localStorage.getItem('sk_name') || document.getElementById('u-name')?.innerText || "User";
-  const userPhone = localStorage.getItem('sk_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
+  const userName = localStorage.getItem('Satta King_name') || localStorage.getItem('sk_name') || document.getElementById('u-name')?.innerText || "User";
+  const userPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
   const loc = localStorage.getItem('sk_user_location') || userLiveLocationText;
 
-  let depositRequests = JSON.parse(localStorage.getItem('sk_deposit_requests')) || [];
-  depositRequests.unshift({
+  const depositObj = {
     id: Date.now(),
     name: userName,
     phone: userPhone,
@@ -1052,10 +957,15 @@ function submitProAddMoney() {
     location: loc,
     status: "PENDING",
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })
-  });
-  localStorage.setItem('sk_deposit_requests', JSON.stringify(depositRequests));
+  };
 
-  // एडमिन को ऑटो-मैसेज भेजना
+  let depositRequests = JSON.parse(localStorage.getItem('sk_deposit_requests')) || [];
+  depositRequests.unshift(depositObj);
+  localStorage.setItem('sk_deposit_requests', JSON.stringify(depositRequests));
+  localStorage.setItem('Satta King_deposit_requests', JSON.stringify(depositRequests));
+
+  fbDb.ref('depositRequests/' + depositObj.id).set(depositObj).catch(err => console.warn('Firebase deposit error:', err));
+
   pushAdminAutoAlert(`➕ नई ADD MONEY रिक्वेस्ट: ₹${amt} (UTR: ${utr})`, userName, userPhone);
 
   alert(`₹${amt} की पेमेंट रिक्वेस्ट एडमिन को भेज दी गई है!`);
@@ -1064,7 +974,6 @@ function submitProAddMoney() {
   closeProWallet();
 }
 
-// Withdraw सबमिट करना
 function submitProWithdraw() {
   const amt = parseFloat(document.getElementById('pro-wd-amt').value);
   const upi = document.getElementById('pro-wd-upi').value.trim();
@@ -1074,20 +983,27 @@ function submitProWithdraw() {
   if (amt > currentBal) return alert(`पर्याप्त बैलेंस नहीं है! उपलब्ध बैलेंस: ${currentBal} PTS`);
   if (upi.length < 5) return alert("कृपया अपना सही UPI ID या मोबाइल नंबर डालें!");
 
-  const newBal = (currentBal - amt).toFixed(2);
-  const userName = localStorage.getItem('sk_name') || document.getElementById('u-name')?.innerText || "User";
-  const userPhone = localStorage.getItem('sk_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
+  const newBalNum = parseFloat((currentBal - amt).toFixed(2));
+  const newBal = newBalNum.toFixed(2);
+  const userName = localStorage.getItem('Satta King_name') || localStorage.getItem('sk_name') || document.getElementById('u-name')?.innerText || "User";
+  const userPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || document.getElementById('u-phone')?.innerText || "0000000000";
   const loc = localStorage.getItem('sk_user_location') || userLiveLocationText;
 
-  let wallets = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
-  if (userPhone) wallets[userPhone] = parseFloat(newBal);
-  localStorage.setItem('sk_user_wallets', JSON.stringify(wallets));
+  let wallets1 = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+  let wallets2 = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
+  if (userPhone) {
+    wallets1[userPhone] = newBalNum;
+    wallets2[userPhone] = newBalNum;
+  }
+  localStorage.setItem('sk_user_wallets', JSON.stringify(wallets1));
+  localStorage.setItem('Satta King_user_wallets', JSON.stringify(wallets2));
   localStorage.setItem('sk_balance', newBal);
   localStorage.setItem('sk_user_balance', newBal);
+  localStorage.setItem('Satta King_balance', newBal);
+  localStorage.setItem('Satta King_user_balance', newBal);
   if (document.getElementById('u-bal')) document.getElementById('u-bal').innerText = newBal;
 
-  let withdrawRequests = JSON.parse(localStorage.getItem('sk_withdraw_requests')) || [];
-  withdrawRequests.unshift({
+  const withdrawObj = {
     id: Date.now(),
     name: userName,
     phone: userPhone,
@@ -1096,10 +1012,17 @@ function submitProWithdraw() {
     location: loc,
     status: "PENDING",
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })
-  });
-  localStorage.setItem('sk_withdraw_requests', JSON.stringify(withdrawRequests));
+  };
 
-  // एडमिन को ऑटो-मैसेज भेजना
+  let withdrawRequests = JSON.parse(localStorage.getItem('sk_withdraw_requests')) || [];
+  withdrawRequests.unshift(withdrawObj);
+  localStorage.setItem('sk_withdraw_requests', JSON.stringify(withdrawRequests));
+  localStorage.setItem('Satta King_withdraw_requests', JSON.stringify(withdrawRequests));
+
+  fbDb.ref('wallets/' + userPhone).set(newBalNum).catch(err => console.warn('Firebase wallet update error:', err));
+  fbDb.ref('users/' + userPhone + '/balance').set(newBal).catch(err => console.warn('Firebase user balance update error:', err));
+  fbDb.ref('withdrawRequests/' + withdrawObj.id).set(withdrawObj).catch(err => console.warn('Firebase withdraw error:', err));
+
   pushAdminAutoAlert(`💸 नई WITHDRAW रिक्वेस्ट: ₹${amt} (UPI: ${upi})`, userName, userPhone);
 
   alert(`₹${amt} की Withdraw रिक्वेस्ट भेज दी गई है!`);
@@ -1112,12 +1035,24 @@ window.openWallet = function() {
   openProWalletModal('WITHDRAW');
 };
 
-// Support (WhatsApp) और Wallet / PTS पर क्लिक पकड़ना
+function openSupportModal() {
+  const supModal = document.getElementById('custSupportModal');
+  if (supModal) supModal.style.display = "flex";
+  if (typeof loadCustomerChat === "function") {
+    loadCustomerChat();
+  }
+}
+
 document.addEventListener('click', function(e) {
-  if (e.target.closest('#proWalletModal') || e.target.closest('#masterWalletModal') || e.target.closest('finalhistoryModal') || e.targget.closest('#custSupporModal')) {
+  if (
+    e.target.closest('#proWalletModal') ||
+    e.target.closest('#masterWalletModal') ||
+    e.target.closest('#finalHistoryModal') ||
+    e.target.closest('#custSupportModal')
+  ) {
     return;
   }
-  if (e.target.closest('a, button, div, span'));
+  const clicked = e.target.closest('a, button, div, span');
   if (!clicked) return;
 
   const txt = clicked.innerText ? clicked.innerText.trim().toUpperCase() : "";
@@ -1125,40 +1060,27 @@ document.addEventListener('click', function(e) {
   if (txt.includes('SUPPORT')) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    const supModal = document.getElementById('custSupportModal');
-    if (supModal) supModal.style.display = "flex";
-    if (typeof loadSupportChat === "function") {
-      loadSupportChat();
-    }
+    openSupportModal();
   }
-  else if (txt.includes("WALLET") || clicked.classlist.contains("bal") || txt.includes("pts")) {
+  else if (txt.includes("WALLET") || clicked.classList.contains("bal") || txt.includes("PTS")) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (typeof openProWalletModal === "function") {
-      openProWalletModal('ADD');
-    }else{
-      const proModal = document.getElementById('proWalletModal');
-      if (proModal) proModal.style.display = "flex";
-    }
+    openProWalletModal('ADD');
   }
 }, true);
 </script>
-<!-- ========================================================================= -->
-<!-- इन-ऐप टोस्ट नोटिफिकेशन (ब्राउज़र के '127.0.0.1 says' अलर्ट को हमेशा के लिए बंद करेगा) -->
-<!-- ========================================================================= -->
+
 <div id="inAppToastBox" style="display:none; position:fixed; top:20px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg, #1e293b, #0f172a); color:#ffffff; padding:14px 20px; border-radius:12px; border:2px solid #22c55e; box-shadow:0 10px 30px rgba(0,0,0,0.85); z-index:99999999; font-family:sans-serif; font-size:14px; font-weight:bold; text-align:center; min-width:280px; max-width:90%;">
   <div id="inAppToastText"></div>
 </div>
 
 <script>
-// ब्राउज़र के डिफ़ॉल्ट alert() को बदलकर ऐप के अंदर का सुंदर नोटिफिकेशन दिखाना
 let toastTimer;
 window.alert = function(message) {
   const box = document.getElementById('inAppToastBox');
   const txt = document.getElementById('inAppToastText');
   if (!box || !txt) return;
 
-  // एरर या रिजेक्ट मैसेज होने पर लाल बॉर्डर, वरना हरा बॉर्डर
   const isError = String(message).includes('गलत') || String(message).includes('कृपया') || String(message).includes('नहीं') || String(message).includes('रिजेक्ट') || String(message).includes('बंद');
   box.style.borderColor = isError ? '#ef4444' : '#22c55e';
   
@@ -1171,12 +1093,9 @@ window.alert = function(message) {
   }, 3500);
 };
 </script>
-<!-- इन-ऐप कस्टमर सपोर्ट चैट बॉक्स (कस्टमर को आपका नंबर नहीं दिखेगा) -->
-<!-- WhatsApp जैसा Customer Support Chat Popup -->
+
 <div id="custSupportModal" style="display:none; position:fixed; inset:0; width:100%; height:100dvh; background:rgba(0,0,0,0.65); z-index:99999; justify-content:center; align-items:center;">
   <div style="width:100%; max-width:450px; height:100dvh; max-height:100dvh; background:#efeae2; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 5px 25px rgba(0,0,0,0.3);">
-    
-    <!-- WhatsApp Header -->
     <div style="background:#075e54; color:#ffffff; padding:12px 15px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:10px;">
         <div style="width:38px; height:38px; background:#25d366; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:16px;">SK</div>
@@ -1188,33 +1107,27 @@ window.alert = function(message) {
       <button type="button" onclick="document.getElementById('custSupportModal').style.display='none'" style="background:transparent; border:none; color:#ffffff; font-size:22px; cursor:pointer; padding:0 5px;">✕</button>
     </div>
 
-    <!-- Chat Messages Area -->
     <div id="customer-chat-history" style="flex:1; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; background-color:#efeae2;"></div>
 
-    <!-- WhatsApp Bottom Input Bar (Mobile Keyboard Friendly) -->
     <div style="background:#f0f2f5; padding:8px 10px; display:flex; align-items:center; gap:8px; flex-shrink:0; border-top:1px solid #ddd;">
       <label for="custPhotoInput" title="फ़ोटो भेजें" style="width:42px; height:42px; background:#ffffff; color:#54656f; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; box-shadow:0 1px 2px rgba(0,0,0,0.15); flex-shrink:0;">
         📎
       </label>
       <input type="file" id="custPhotoInput" accept="image/*" style="display:none;" onchange="sendCustPhoto(event)">
-
       <input type="text" id="custMsgInput" placeholder="Message लिखें..." onfocus="scrollChatBottom()" onkeypress="if(event.key==='Enter') sendCustText()" style="flex:1; padding:11px 15px; border:none; border-radius:22px; background: hsl(0, 0%, 100%)!important; color: #000000!important; font-size:15px; outline:none; box-shadow:0 1px 2px rgba(0,0,0,0.1);">
-
       <button type="button" onclick="sendCustText()" style="width:44px; height:44px; background:#00a884; color:#ffffff; border:none; border-radius:50%; font-size:18px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.2); flex-shrink:0;">
         ➤
       </button>
     </div>
-
   </div>
 </div>
 
 <script>
-  const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000; // 2 दिन बाद डेटा क्लियर
+  const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 
-  // Support बटन क्लिक होने पर चैट खोलना
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('a, button, div, span');
-    if (btn && btn.innerText && btn.innerText.trim().toUpperCase().includes('SUPPORT')) {
+    if (btn && btn.innerText && btn.innerText.trim().toUpperCase().includes('SUPPORT') && !btn.closest('#custSupportModal')) {
       e.preventDefault();
       e.stopImmediatePropagation();
       document.getElementById('custSupportModal').style.display = 'flex';
@@ -1242,9 +1155,9 @@ window.alert = function(message) {
   function loadCustomerChat() {
     const box = document.getElementById('customer-chat-history');
     if (!box) return;
-    const phone = localStorage.getItem('sk_phone') || "0000000000";
+    const activePhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || "0000000000";
     const chats = cleanOldChats();
-    const myChats = chats.filter(c => c.phone === phone);
+    const myChats = chats.filter(c => c.phone === activePhone);
 
     if (myChats.length === 0) {
       box.innerHTML = `<div style="align-self:center; background:#fff3cd; color:#856404; padding:8px 14px; border-radius:12px; font-size:12px; text-align:center; margin-top:10px;">नमस्ते! हम आपकी क्या सहायता कर सकते हैं? नीचे मैसेज या फ़ोटो भेजें। (चैट 2 दिन में अपने आप क्लियर हो जाएगी)</div>`;
@@ -1265,22 +1178,25 @@ window.alert = function(message) {
   }
 
   function saveCustomerMessage(text, imageBase64) {
-    const phone = localStorage.getItem('sk_phone') || "0000000000";
-    const name = localStorage.getItem('sk_name') || "User";
+    const activePhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || "0000000000";
+    const name = localStorage.getItem('Satta King_name') || localStorage.getItem('sk_name') || "User";
     let chats = cleanOldChats();
 
-    chats.push({
+    const chatObj = {
       id: Date.now(),
       timestamp: Date.now(),
-      phone: phone,
+      phone: activePhone,
       name: name,
       sender: 'user',
       text: text,
       image: imageBase64,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    });
+    };
 
+    chats.push(chatObj);
     localStorage.setItem('sk_support_chats', JSON.stringify(chats));
+    fbDb.ref('supportChats/' + chatObj.id).set(chatObj).catch(err => console.warn('Firebase chat write error:', err));
+
     loadCustomerChat();
   }
 

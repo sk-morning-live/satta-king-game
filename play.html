@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Play Game</title>
   <style>
-  /* Double, Haruf, Crossing, Jantari बटनों को बड़ा और हरा (Green) बनाने के लिए */
   button {
     transition: all 0.2s ease !important;
   }
@@ -32,13 +31,12 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body {
-      background-color: #0b1c48; /* Aapke dashboard jaisa dark blue */
+      background-color: #0b1c48;
       color: white;
       padding: 15px;
       padding-bottom: 80px;
     }
 
-    /* Top Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -48,7 +46,7 @@
       margin-bottom: 20px;
     }
     .back-btn {
-      background: #facc15; /* Yellow button */
+      background: #facc15;
       color: #0b1c48;
       text-decoration: none;
       padding: 6px 14px;
@@ -66,7 +64,6 @@
       font-size: 14px;
     }
 
-    /* Banner Box */
     .banner {
       background: #142b6f;
       border: 1px solid #facc15;
@@ -78,7 +75,6 @@
     .banner h2 { color: #facc15; font-size: 20px; margin-bottom: 5px; }
     .banner p { font-size: 13px; color: #cbd5e1; }
 
-    /* Game / Quiz Cards */
     .game-card {
       background: #142b6f;
       border: 1px solid #2546a6;
@@ -103,8 +99,7 @@
     }
     .time-text { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
 
-    /* Option Buttons Row */
-    .btn-row { display: flex; gap: 8px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .option-btn {
       flex: 1;
       background: #facc15;
@@ -118,7 +113,6 @@
     }
     .option-btn:hover { background: #eab308; }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -142,21 +136,17 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
   <div class="header">
-    <!-- Note: Folder structure ke hisaab se path check karein -->
     <a href="dashd.html" class="back-btn">&larr; Home</a>
     <div class="pts-badge">0.00 PTS</div>
   </div>
 
-  <!-- Banner Section -->
   <div class="banner">
     <h6><Shift>LIVE MARKET</Shift></h6>
     <h2>CHOOSE YOUR LEVEL</h2>
     <p>Khelne ke liye niche diye gaye modes mein se chunein</p>
   </div>
 
-  <!-- Card 1 -->
   <div class="game-card">
     <div class="card-top">
       <h3>FARIDABAD</h3>
@@ -168,11 +158,9 @@
         <button onclick="openGameModal('FARIDABAD', 'HARUF')">Haruf</button>
         <button onclick="openGameModal('FARIDABAD', 'Crossing')">Crossing</button>
         <button onclick="openGameModal('FARIDABAD', 'Jantari')">Jantari</button>
-      
     </div>
   </div>
 
-  <!-- Card 2 -->
   <div class="game-card">
     <div class="card-top">
       <h3>GHAZIABAD</h3>
@@ -304,160 +292,149 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
   <div class="bottom-nav">
     <a href="dashd.html" class="nav-link">Home</a>
     <a href="play.html" class="nav-link active">Play Game</a>
     <a href="#" class="nav-link" onclick="location.reload()">Refresh</a>
     <a href="index.html" class="nav-link">Logout</a>
   </div>
-  <!-- All-in-One Game Modal (Double, Haruf, Crossing, Jantari) -->
+
 <div id="game-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:999; padding:10px;">
     <div style="background:#1e293b; padding:18px; border-radius:12px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; border:2px solid #facc15; color:white;">
-        
-        <!-- Header -->
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
             <h3 id="modal-title" style="color:#facc15; margin:0; font-size:16px;">MARKET - MODE</h3>
             <span onclick="closeGameModal()" style="color:#ef4444; font-weight:bold; font-size:20px; cursor:pointer;">✖</span>
         </div>
 
-        <!-- 1. DOUBLE SECTION -->
         <div id="sec-double" style="display:none;">
             <label style="font-size:12px; color:#cbd5e1;">जोड़ी नंबर दर्ज करें (00 से 99):</label>
-            <input type="text" id="dbl-num" maxlength="2" placeholder="जैसे: 45" style="width:100%; padding:10px; margin:6px 0 12px; border-radius:6px; border:none;">
-            
+            <input type="text" id="sec-dbl-num" maxlength="2" placeholder="जैसे: 45" style="width:100%; padding:10px; margin:6px 0 12px; border-radius:6px; border:none;">
             <label style="font-size:12px; color:#cbd5e1;">राशि / Points दर्ज करें:</label>
-            <input type="number" id="dbl-amt" placeholder="जैसे: 50" style="width:100%; padding:10px; margin:6px 0 15px; border-radius:6px; border:none;">
+            <input type="number" id="sec-dbl-amt" placeholder="जैसे: 50" style="width:100%; padding:10px; margin:6px 0 15px; border-radius:6px; border:none;">
         </div>
 
-        <!-- 2. HARUF SECTION -->
         <div id="sec-haruf" style="display:none;">
             <label style="font-size:12px; color:#cbd5e1;">हर्फ़ का प्रकार चुनें:</label>
-            <select id="hrf-type" style="width:100%; padding:10px; margin:6px 0 12px; border-radius:6px; border:none;">
+            <select id="sec-hrf-type" style="width:100%; padding:10px; margin:6px 0 12px; border-radius:6px; border:none;">
                 <option value="ANDAR HARUF">अंदर हर्फ़ (Andar)</option>
                 <option value="BAHAR HARUF">बाहर हर्फ़ (Bahar)</option>
             </select>
-
             <label style="font-size:12px; color:#cbd5e1;">सिंगल अंक दर्ज करें (0 से 9):</label>
-            <input type="text" id="hrf-num" maxlength="1" placeholder="जैसे: 7" style="width:100%; padding:10px; margin:6px 0 12px; border-radius:6px; border:none;">
-            
+            <input type="text" id="sec-hrf-num" maxlength="1" placeholder="जैसे: 7" style="width:100%; padding:10px; margin:6px 0 12px; border-radius:6px; border:none;">
             <label style="font-size:12px; color:#cbd5e1;">राशि / Points दर्ज करें:</label>
-            <input type="number" id="hrf-amt" placeholder="जैसे: 100" style="width:100%; padding:10px; margin:6px 0 15px; border-radius:6px; border:none;">
+            <input type="number" id="sec-hrf-amt" placeholder="जैसे: 100" style="width:100%; padding:10px; margin:6px 0 15px; border-radius:6px; border:none;">
         </div>
 
-        <!-- 3. CROSSING SECTION -->
         <div id="sec-crossing" style="display:none;">
             <label style="font-size:12px; color:#cbd5e1;">क्रॉसिंग अंक दर्ज करें (2 से 6 अंक):</label>
-            <input type="text" id="crs-digits" maxlength="6" oninput="generateCrossingJodis()" placeholder="जैसे: 1234" style="width:100%; padding:10px; margin:6px 0 10px; border-radius:6px; border:none;">
-            
+            <input type="text" id="sec-crs-digits" maxlength="6" placeholder="जैसे: 1234" style="width:100%; padding:10px; margin:6px 0 10px; border-radius:6px; border:none;">
             <div id="crs-preview" style="background:#0f172a; padding:8px; border-radius:6px; margin-bottom:12px; font-size:12px; color:#facc15; min-height:35px;">
                 बनी हुई जोड़ियाँ यहाँ दिखेंगी...
             </div>
-
             <label style="font-size:12px; color:#cbd5e1;">प्रति जोड़ी राशि (Points per Jodi):</label>
-            <input type="number" id="crs-amt" oninput="generateCrossingJodis()" placeholder="जैसे: 10" style="width:100%; padding:10px; margin:6px 0 15px; border-radius:6px; border:none;">
+            <input type="number" id="sec-crs-amt" placeholder="जैसे: 10" style="width:100%; padding:10px; margin:6px 0 15px; border-radius:6px; border:none;">
         </div>
 
-        <!-- 4. JANTARI SECTION (00 to 99 Grid) -->
         <div id="sec-jantari" style="display:none;">
             <p style="font-size:12px; color:#cbd5e1; margin-bottom:8px;">जिन नंबरों पर खेलना है, उनके बॉक्स में पैसे लिखें:</p>
-            <div id="jantari-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; max-height:260px; overflow-y:auto; background:#0f172a; padding:8px; border-radius:8px; margin-bottom:12px;">
-                <!-- 00 से 99 के बॉक्स JavaScript से बनेंगे -->
+            <div id="sec-jantari-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; max-height:260px; overflow-y:auto; background:#0f172a; padding:8px; border-radius:8px; margin-bottom:12px;">
             </div>
         </div>
 
-        <!-- Submit Button -->
         <button onclick="submitAllGame()" style="width:100%; padding:12px; background:#22c55e; color:white; font-weight:bold; border:none; border-radius:8px; cursor:pointer; font-size:14px;">✅ Confirm & Play</button>
     </div>
 </div>
-<!-- गेम पॉप-अप (HTML भाषा) -->
+
 <div id="gameModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:20px; border-radius:12px; width:90%; max-width:450px; max-height:85vh; overflow-y:auto; font-family:sans-serif;">
-    
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px;">
       <h3 id="modalTitle" style="margin:0; color:#facc15;">MARKET - MODE</h3>
       <button onclick="closeGameModal()" style="background:#ef4444; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">X</button>
     </div>
 
-    <!-- 1. DOUBLE बॉक्स (00 से 99 तक) -->
     <div id="box-DOUBLE" class="mode-box" style="display:none; margin-top:15px;">
       <label>नंबर पर क्लिक करें या 00 से 99 तक लिखें:</label>
       <div id="double-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:5px; margin:8px 0; max-height:160px; overflow-y:auto;"></div>
       <input type="text" id="dbl-num" maxlength="2" placeholder="चुना गया नंबर (जैसे 45)" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;">
-      
       <label>राशि डालें (₹1 या उससे अधिक):</label>
       <input type="number" id="dbl-amt" min="1" placeholder="₹ राशि (जैसे 10, 50, 100)" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;">
     </div>
 
-    <!-- 2. HARUF (सिंगल अंक 0 से 9) बॉक्स -->
     <div id="box-HARUF" class="mode-box" style="display:none; margin-top:15px;">
       <label>अंदर या बाहर चुनें:</label>
       <select id="hrf-type" style="width:100%; padding:10px; margin:8px 0; border-radius:6px;">
         <option value="Andar (अंदर)">Andar (अंदर)</option>
         <option value="Bahar (बाहर)">Bahar (बाहर)</option>
       </select>
-
       <label>0 से 9 तक अंक पर क्लिक करें:</label>
       <div id="haruf-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin:8px 0;"></div>
       <input type="text" id="hrf-num" maxlength="1" placeholder="सिंगल अंक (0-9)" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;">
-
       <label>राशि डालें (₹1 या उससे अधिक):</label>
       <input type="number" id="hrf-amt" min="1" placeholder="₹ राशि" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;">
     </div>
 
-    <!-- 3. CROSSING बॉक्स -->
     <div id="box-CROSSING" class="mode-box" style="display:none; margin-top:15px;">
       <label>क्रॉसिंग के लिए अंकों पर क्लिक करें (कम से कम 2 अंक):</label>
       <div id="crossing-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin:8px 0;"></div>
       <p style="font-size:13px; color:#94a3b8;">चुने गए अंक: <span id="selected-crs-digits" style="color:#facc15; font-weight:bold;">कोई नहीं</span></p>
       <p style="font-size:13px; color:#94a3b8;">बनने वाली जोड़ियां: <span id="crs-pairs-list" style="color:#38bdf8; font-weight:bold;">0</span></p>
-
       <label>प्रति जोड़ी राशि (₹1 या उससे अधिक):</label>
       <input type="number" id="crs-amt" min="1" placeholder="₹ राशि प्रति जोड़ी" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;">
     </div>
 
-    <!-- 4. JANTARI बॉक्स (00 से 99 चार्ट) -->
     <div id="box-JANTARI" class="mode-box" style="display:none; margin-top:15px;">
       <label>जिस नंबर पर बेट लगानी है, उसके बॉक्स में सीधा ₹ लिखें:</label>
       <div id="jantari-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:10px; max-height:250px; overflow-y:auto;"></div>
     </div>
 
-    <!-- सबमिट बटन -->
     <button onclick="submitAllGame()" style="width:100%; background:#22c55e; color:white; font-weight:bold; font-size:16px; padding:12px; border:none; border-radius:8px; margin-top:15px; cursor:pointer;">
       बेट लगाएं (SUBMIT BET)
     </button>
-
   </div>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
-// JavaScript भाषा (नंबर खोलने और सबमिट करने का लॉजिक)
+const firebaseConfig = {
+  apiKey: "AIzaSyCFwRH4kapyvAS2OpfQ7LFRO4vTZSOCC8o",
+  authDomain: "satta-king-bfe89.firebaseapp.com",
+  databaseURL: "https://satta-king-bfe89-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "satta-king-bfe89",
+  storageBucket: "satta-king-bfe89.firebasestorage.app",
+  messagingSenderId: "724647946902",
+  appId: "1:724647946902:web:1b583c0d73a2dd46adb0b7",
+  measurementId: "G-2S6NTHVP9K"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const fbDb = firebase.database();
+
 let activeMarket = "";
 let activeMode = "";
 let crossingDigits = [];
 let crossingList = [];
 
-// पेज लोड होते ही चारों बॉक्स के अंदर सारे नंबर तैयार करना
 window.onload = function() {
-  // 1. Double के लिए 00 से 99 तक सभी नंबर बटन बनाना
   const dblGrid = document.getElementById('double-grid');
   for (let i = 0; i < 100; i++) {
     let numStr = i.toString().padStart(2, '0');
     dblGrid.innerHTML += `<button type="button" onclick="document.getElementById('dbl-num').value='${numStr}'" style="padding:6px; background:#334155; color:white; border:1px solid #475569; border-radius:4px; cursor:pointer;">${numStr}</button>`;
   }
 
-  // 2. Haruf के लिए 0 से 9 तक के बटन
   const hrfGrid = document.getElementById('haruf-grid');
   for (let i = 0; i <= 9; i++) {
     hrfGrid.innerHTML += `<button type="button" onclick="document.getElementById('hrf-num').value='${i}'" style="padding:8px; background:#334155; color:white; border:1px solid #475569; border-radius:4px; cursor:pointer;">${i}</button>`;
   }
 
-  // 3. Crossing के लिए 0 से 9 तक मल्टी-सिलेक्ट बटन
   const crsGrid = document.getElementById('crossing-grid');
   for (let i = 0; i <= 9; i++) {
     crsGrid.innerHTML += `<button type="button" id="crs-btn-${i}" onclick="toggleCrossingDigit('${i}')" style="padding:8px; background:#334155; color:white; border:1px solid #475569; border-radius:4px; cursor:pointer;">${i}</button>`;
   }
 
-  // 4. Jantari के लिए 00 से 99 तक का पूरा चार्ट
   const jntGrid = document.getElementById('jantari-grid');
   for (let i = 0; i < 100; i++) {
     let numStr = i.toString().padStart(2, '0');
@@ -467,9 +444,45 @@ window.onload = function() {
         <input type="number" class="jantari-input" data-num="${numStr}" min="1" placeholder="₹" style="width:90%; padding:3px; margin-top:2px; text-align:center; border-radius:3px; border:none; font-size:12px;">
       </div>`;
   }
+
+  startPlayFirebaseSync();
 };
 
-// बटन पर क्लिक करते ही नंबर वाला बॉक्स खोलना
+function startPlayFirebaseSync() {
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone');
+  if (!uPhone) return;
+
+  fbDb.ref('wallets/' + uPhone).on('value', (snap) => {
+    if (snap.exists()) {
+      const val = parseFloat(snap.val() || 0);
+      let w1 = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
+      let w2 = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+      w1[uPhone] = val;
+      w2[uPhone] = val;
+      localStorage.setItem('Satta King_user_wallets', JSON.stringify(w1));
+      localStorage.setItem('sk_user_wallets', JSON.stringify(w2));
+      localStorage.setItem('Satta King_user_balance', val.toFixed(2));
+      localStorage.setItem('Satta King_balance', val.toFixed(2));
+      localStorage.setItem('sk_user_balance', val.toFixed(2));
+      localStorage.setItem('sk_balance', val.toFixed(2));
+      updatePtsBadge(val);
+    }
+  }, (err) => console.warn('Firebase wallet listener warning:', err));
+
+  fbDb.ref('marketSchedules').on('value', (snap) => {
+    if (snap.exists() && Array.isArray(snap.val())) {
+      localStorage.setItem('Satta King_market_schedules', JSON.stringify(snap.val()));
+      syncAllMarketTimings();
+    }
+  }, (err) => console.warn('Firebase schedules listener warning:', err));
+}
+
+function updatePtsBadge(val) {
+  document.querySelectorAll('.pts-badge').forEach(el => {
+    el.innerText = `${parseFloat(val || 0).toFixed(2)} PTS`;
+  });
+}
+
 function openGameModal(market, mode) {
   activeMarket = market;
   activeMode = mode.toUpperCase();
@@ -484,7 +497,6 @@ function closeGameModal() {
   document.getElementById('gameModal').style.display = 'none';
 }
 
-// Crossing के अंक चुनने और जोड़ियां बनाने का लॉजिक
 function toggleCrossingDigit(digit) {
   const btn = document.getElementById(`crs-btn-${digit}`);
   if (crossingDigits.includes(digit)) {
@@ -508,22 +520,27 @@ function toggleCrossingDigit(digit) {
   document.getElementById('crs-pairs-list').innerText = crossingList.length ? `${crossingList.length} जोड़ियां (${crossingList.join(', ')})` : '0';
 }
 
-// बेट रिकॉर्ड सेव करना (बिना किसी बैलेंस रोक के)
 function processBet(totalAmount, gameType, selectedNumbers) {
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || localStorage.getItem('Satta King_name') || "Guest User";
   let historyList = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   const newEntry = {
+    id: Date.now(),
+    user: uPhone,
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
     market: activeMarket,
     game: gameType,
     numbers: selectedNumbers,
-    amount: totalAmount
+    amount: totalAmount,
+    status: "SUCCESSFUL",
+    winAmt: 0,
+    createdAt: Date.now()
   };
   historyList.unshift(newEntry);
   localStorage.setItem('Satta King_history', JSON.stringify(historyList));
+  fbDb.ref('bets/' + newEntry.id).set(newEntry).catch(err => console.warn('Firebase bet error:', err));
   return true;
 }
 
-// सबमिट बटन का लॉजिक (₹0 पर रोक, ₹1 से अनलिमिटेड बेट)
 function submitAllGame() {
   if (activeMode === 'DOUBLE') {
     const num = document.getElementById('dbl-num').value.trim();
@@ -593,57 +610,43 @@ function submitAllGame() {
   }
 }
 </script>
-    
-<!-- ========================================================= -->
-<!-- चारों गेम्स (DOUBLE, HARUF, CROSSING, JANTARI) का मास्टर कोड -->
-<!-- ========================================================= -->
+
 <div id="masterGameModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.88); z-index:999999; justify-content:center; align-items:center;">
   <div style="background:#1e293b; color:white; padding:20px; border-radius:12px; width:92%; max-width:440px; max-height:88vh; overflow-y:auto; font-family:sans-serif; box-shadow:0 10px 30px rgba(0,0,0,0.7);">
-    
-    <!-- पॉप-अप हेडर -->
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px;">
       <h3 id="mgModalTitle" style="margin:0; color:#facc15; font-size:18px;">MARKET - MODE</h3>
       <button type="button" onclick="closeMasterModal()" style="background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">X</button>
     </div>
 
-    <!-- 1. DOUBLE और JANTARI के लिए (00 से 99 क्लिक ग्रिड) -->
     <div id="mg-box-00to99" class="mg-section" style="display:none; margin-top:15px;">
       <label style="font-size:14px; display:block; margin-bottom:8px;">नंबरों पर क्लिक करके सेलेक्ट करें (1 या ज़्यादा):</label>
       <div id="mg-grid-99" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; max-height:220px; overflow-y:auto; padding-right:4px;"></div>
-      
       <p style="font-size:13px; color:#94a3b8; margin:10px 0 4px;">
         चुने गए नंबर (<span id="mg-count-99" style="color:#38bdf8; font-weight:bold;">0</span>): 
         <span id="mg-list-99" style="color:#facc15; font-weight:bold;">कोई नहीं</span>
       </p>
-
       <label style="font-size:14px; display:block; margin-top:10px;">प्रति नंबर राशि डालें (₹1 या उससे अधिक):</label>
       <input type="number" id="mg-amt-99" min="1" placeholder="₹ राशि लिखें (जैसे 10, 50)" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px;">
     </div>
 
-    <!-- 2. HARUF के लिए (0 से 9 क्लिक ग्रिड + अंदर/बाहर) -->
     <div id="mg-box-HARUF" class="mg-section" style="display:none; margin-top:15px;">
       <label style="font-size:14px; display:block; margin-bottom:5px;">अंदर या बाहर चुनें:</label>
       <select id="mg-hrf-side" style="width:100%; padding:10px; margin-bottom:12px; border-radius:6px; font-size:14px;">
         <option value="Andar (अंदर)">Andar (अंदर)</option>
         <option value="Bahar (बाहर)">Bahar (बाहर)</option>
       </select>
-
       <label style="font-size:14px; display:block; margin-bottom:8px;">0 से 9 तक अंक पर क्लिक करें:</label>
       <div id="mg-grid-hrf" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-bottom:10px;"></div>
-
       <p style="font-size:13px; color:#94a3b8; margin:6px 0;">
         चुने गए अंक: <span id="mg-list-hrf" style="color:#facc15; font-weight:bold;">कोई नहीं</span>
       </p>
-
       <label style="font-size:14px; display:block; margin-top:10px;">प्रति अंक राशि डालें (₹1 या उससे अधिक):</label>
       <input type="number" id="mg-amt-hrf" min="1" placeholder="₹ राशि लिखें" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px;">
     </div>
 
-    <!-- 3. CROSSING के लिए (अंक चुनें और जोड़ियाँ देखें) -->
     <div id="mg-box-CROSSING" class="mg-section" style="display:none; margin-top:15px;">
       <label style="font-size:14px; display:block; margin-bottom:8px;">क्रॉसिंग के लिए कम से कम 2 अंकों पर क्लिक करें:</label>
       <div id="mg-grid-crs" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-bottom:10px;"></div>
-
       <p style="font-size:13px; color:#94a3b8; margin:6px 0;">
         चुने गए अंक: <span id="mg-digits-crs" style="color:#38bdf8; font-weight:bold;">कोई नहीं</span>
       </p>
@@ -651,21 +654,15 @@ function submitAllGame() {
         बनने वाली जोड़ियाँ (<span id="mg-pairs-count" style="color:#22c55e; font-weight:bold;">0</span>): 
         <span id="mg-pairs-list" style="color:#facc15; font-weight:bold;">कोई नहीं</span>
       </p>
-
       <label style="font-size:14px; display:block; margin-top:10px;">प्रति जोड़ी राशि डालें (₹1 या उससे अधिक):</label>
       <input type="number" id="mg-amt-crs" min="1" placeholder="₹ राशि प्रति जोड़ी" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px;">
     </div>
 
-    <!-- सबमिट बटन -->
     <button type="button" onclick="submitMasterBet()" style="width:100%; background:#22c55e; color:white; font-weight:bold; font-size:16px; padding:12px; border:none; border-radius:8px; margin-top:14px; cursor:pointer;">
       बेट लगाएं (SUBMIT BET)
     </button>
-
   </div>
 </div>
-</div>
-</div>
-<!-- 👆 यह आपकी फ़ाइल की लाइन 664-665 है (इसके ठीक नीचे पेस्ट करें) 👇 -->
 
 <style>
   #custom-app-alert {
@@ -673,7 +670,7 @@ function submitAllGame() {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0, 0, 0, 0.75);
-    z-index: 99999;
+    z-index: 9999999;
     justify-content: center;
     align-items: center;
     padding: 20px;
@@ -723,7 +720,6 @@ function submitAllGame() {
   };
 </script>
 
-<!-- 👇 यह आपकी फ़ाइल की पुरानी लाइन 667 है (इसे ऐसा ही रहने दें) 👆 -->
 <script>
 let mgMarket = "";
 let mgMode = "";
@@ -732,9 +728,7 @@ let mgSelectedHrf = [];
 let mgSelectedCrsDigits = [];
 let mgGeneratedCrsPairs = [];
 
-// 1. ग्रिड बटन तैयार करना
 function initMasterGrids() {
-  // 00 से 99 ग्रिड (Double और Jantari के लिए)
   const g99 = document.getElementById('mg-grid-99');
   if (g99 && g99.innerHTML.trim() === "") {
     let h = "";
@@ -745,7 +739,6 @@ function initMasterGrids() {
     g99.innerHTML = h;
   }
 
-  // 0 से 9 ग्रिड (Haruf के लिए)
   const gHrf = document.getElementById('mg-grid-hrf');
   if (gHrf && gHrf.innerHTML.trim() === "") {
     let h = "";
@@ -755,7 +748,6 @@ function initMasterGrids() {
     gHrf.innerHTML = h;
   }
 
-  // 0 से 9 ग्रिड (Crossing के लिए)
   const gCrs = document.getElementById('mg-grid-crs');
   if (gCrs && gCrs.innerHTML.trim() === "") {
     let h = "";
@@ -766,7 +758,6 @@ function initMasterGrids() {
   }
 }
 
-// 2. सेलेक्शन फंक्शन्स
 function toggleMg99(n) {
   const btn = document.getElementById(`mg99-${n}`);
   if (mgSelected99.includes(n)) {
@@ -812,7 +803,6 @@ function toggleMgCrs(d) {
   document.getElementById('mg-pairs-list').innerText = mgGeneratedCrsPairs.length ? mgGeneratedCrsPairs.join(', ') : 'कोई नहीं';
 }
 
-// 3. पॉप-अप खोलना और बंद करना
 function openMasterModal(market, mode) {
   mgMarket = market;
   mgMode = mode;
@@ -836,7 +826,6 @@ function closeMasterModal() {
   document.getElementById('masterGameModal').style.display = 'none';
 }
 
-// 4. किसी भी बटन (Double, HARUF, Crossing, Jantari) पर क्लिक होते ही पकड़ना
 document.addEventListener('click', function(e) {
   const target = e.target.closest('button, a, div');
   if (!target) return;
@@ -859,7 +848,6 @@ document.addEventListener('click', function(e) {
   }
 }, true);
 
-// 5. मास्टर पॉप-अप से बेट सबमिट करना
 function submitMasterBet() {
   let total = 0;
   let numbers = "";
@@ -889,24 +877,30 @@ function submitMasterBet() {
     total = mgGeneratedCrsPairs.length * amt;
     numbers = mgGeneratedCrsPairs.join(', ');
   }
-  // 👇 लाइन 807: बेट लगाने से पहले बैलेंस चेक करना और पॉइंट्स काटना 👇
-  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('Satta King_name') || "Guest User";
-  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
-  let currentBal = wallets[uPhone] !== undefined ? parseFloat(wallets[uPhone]) : (parseFloat(localStorage.getItem('Satta King_user_balance')) || 0);
+
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || localStorage.getItem('Satta King_name') || "Guest User";
+  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+  let currentBal = wallets[uPhone] !== undefined ? parseFloat(wallets[uPhone]) : (parseFloat(localStorage.getItem('Satta King_user_balance') || localStorage.getItem('sk_user_balance')) || 0);
 
   if (currentBal < total) {
     return alert(`आपके खाते में पर्याप्त पॉइंट्स नहीं हैं! आपका वर्तमान बैलेंस: ${currentBal.toFixed(2)} PTS है। कृपया एडमिन से पॉइंट्स जुड़वाएं।`);
   }
 
-  // बैलेंस में से बेट की राशि घटाना और सेव करना
-  let updatedBal = currentBal - total;
+  let updatedBal = parseFloat((currentBal - total).toFixed(2));
+  let walletsB = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
   wallets[uPhone] = updatedBal;
+  walletsB[uPhone] = updatedBal;
   localStorage.setItem('Satta King_user_wallets', JSON.stringify(wallets));
+  localStorage.setItem('sk_user_wallets', JSON.stringify(walletsB));
   localStorage.setItem('Satta King_user_balance', updatedBal.toFixed(2));
   localStorage.setItem('Satta King_balance', updatedBal.toFixed(2));
+  localStorage.setItem('sk_user_balance', updatedBal.toFixed(2));
+  localStorage.setItem('sk_balance', updatedBal.toFixed(2));
+  updatePtsBadge(updatedBal);
 
-  let historyList = JSON.parse(localStorage.getItem('Satta King_history')) || [];
-  historyList.unshift({
+  const betId = Date.now();
+  const betObj = {
+    id: betId,
     user: uPhone,
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
     market: mgMarket,
@@ -915,9 +909,16 @@ function submitMasterBet() {
     amount: total,
     status: "SUCCESSFUL",
     winAmt: 0,
-    createdAt : Date.now()
-  });
+    createdAt: betId
+  };
+
+  let historyList = JSON.parse(localStorage.getItem('Satta King_history')) || [];
+  historyList.unshift(betObj);
   localStorage.setItem('Satta King_history', JSON.stringify(historyList));
+
+  fbDb.ref('wallets/' + uPhone).set(updatedBal).catch(err => console.warn('Firebase wallet update warning:', err));
+  fbDb.ref('users/' + uPhone + '/balance').set(updatedBal.toFixed(2)).catch(err => console.warn('Firebase user balance update warning:', err));
+  fbDb.ref('bets/' + betId).set(betObj).catch(err => console.warn('Firebase bet save warning:', err));
 
   alert(`${mgMarket} (${mgMode}): कुल ₹${total} की बेट लग गई है!`);
 
@@ -942,7 +943,6 @@ function submitMasterBet() {
 }
 </script>
 <script>
-// सभी मार्केट्स का असली लाइव टाइमिंग सेटअप
 const MARKET_SCHEDULES = [
   { name: "DESHAWAR",          open: "00:00", close: "04:30", result: "05:00 AM" },
   { name: "SK MORNING",        open: "08:00", close: "10:30", result: "11:00 AM" },
@@ -973,28 +973,26 @@ function syncAllMarketTimings() {
   const now = new Date();
   const currentMins = now.getHours() * 60 + now.getMinutes();
 
-  localStorage.setItem('Satta King_market_schedules', JSON.stringify(MARKET_SCHEDULES));
+  const storedSchedules = JSON.parse(localStorage.getItem('Satta King_market_schedules')) || MARKET_SCHEDULES;
+  localStorage.setItem('Satta King_market_schedules', JSON.stringify(storedSchedules));
 
-  // सीधे हर .game-card को पकड़कर लाइव टाइमिंग और बटन अपडेट करना
   document.querySelectorAll('.game-card').forEach(card => {
     const h3 = card.querySelector('h3');
     if (!h3) return;
 
     const titleText = h3.innerText.trim().toUpperCase();
-    const market = MARKET_SCHEDULES.find(m => m.name.toUpperCase() === titleText);
+    const market = storedSchedules.find(m => m.name.toUpperCase() === titleText);
     if (!market) return;
 
     const openMins = timeToMinutes(market.open);
     const closeMins = timeToMinutes(market.close);
     const isOpen = currentMins >= openMins && currentMins < closeMins;
 
-    // 1. .time-text क्लास के अंदर का 4:00 PM - 09:00 PM बदलकर लाइव टाइम डालना
     const timeDiv = card.querySelector('.time-text');
     if (timeDiv) {
       timeDiv.innerHTML = `Open: <b>${format12Hour(market.open)}</b> | Close: <b>${format12Hour(market.close)}</b><br><span style="color:#facc15; font-size:12px;">Result Time: ${market.result}</span>`;
     }
 
-    // 2. .status बैज को लाइव OPEN (हरा) या CLOSED (लाल) करना
     const statusSpan = card.querySelector('.status');
     if (statusSpan) {
       statusSpan.innerText = isOpen ? 'OPEN' : 'CLOSED';
@@ -1002,7 +1000,6 @@ function syncAllMarketTimings() {
       statusSpan.style.color = '#ffffff';
     }
 
-    // 3. चारों बटनों को बड़ा और हरा (OPEN) या बंद (CLOSED) करना
     card.querySelectorAll('.btn-row button').forEach(btn => {
       btn.style.cssText = `
         background: ${isOpen ? 'linear-gradient(135deg, #22c55e, #15803d)' : '#475569'} !important;
@@ -1024,6 +1021,8 @@ function syncAllMarketTimings() {
           alert(`${market.name} बंद (CLOSED) हो चुका है! इसका रिजल्ट ${market.result} पर होम पेज पर खुलेगा।`);
           window.location.href = "dashd.html";
         };
+      } else {
+        btn.onclick = null;
       }
     });
   });
@@ -1031,19 +1030,14 @@ function syncAllMarketTimings() {
 
 syncAllMarketTimings();
 setInterval(syncAllMarketTimings, 5000);
-// play.html पर ऊपर दिख रहे PTS बैलेंस को हर सेकंड अपडेट करना
-setInterval(function() {
-  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('Satta King_name') || "Guest User";
-  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
-  let bal = wallets[uPhone] !== undefined ? wallets[uPhone] : (localStorage.getItem('Satta King_user_balance') || "0.00");
 
-  document.querySelectorAll('div, span, button').forEach(el => {
-    if (el.children.length === 0 && el.innerText.includes('PTS')) {
-      el.innerText = `${parseFloat(bal).toFixed(2)} PTS`;
-    }
-  });
+setInterval(function() {
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('sk_phone') || localStorage.getItem('Satta King_name') || "Guest User";
+  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+  let bal = wallets[uPhone] !== undefined ? wallets[uPhone] : (localStorage.getItem('Satta King_user_balance') || localStorage.getItem('sk_user_balance') || "0.00");
+
+  updatePtsBadge(bal);
 }, 1000);
 </script>
-<script src="app.js"></script>
 </body>
 </html>
