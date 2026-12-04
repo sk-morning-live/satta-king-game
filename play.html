@@ -145,7 +145,7 @@
   <!-- Top Bar -->
   <div class="header">
     <!-- Note: Folder structure ke hisaab se path check karein -->
-    <a href="../dashboard.html/dashd.html" class="back-btn">&larr; Home</a>
+    <a href="dashd.html" class="back-btn">&larr; Home</a>
     <div class="pts-badge">0.00 PTS</div>
   </div>
 
@@ -306,10 +306,10 @@
 
   <!-- Bottom Navigation -->
   <div class="bottom-nav">
-    <a href="../dashboard.html/dashd.html" class="nav-link">Home</a>
+    <a href="dashd.html" class="nav-link">Home</a>
     <a href="play.html" class="nav-link active">Play Game</a>
     <a href="#" class="nav-link" onclick="location.reload()">Refresh</a>
-    <a href="../dashboard.html/index.html" class="nav-link">Logout</a>
+    <a href="index.html" class="nav-link">Logout</a>
   </div>
   <!-- All-in-One Game Modal (Double, Haruf, Crossing, Jantari) -->
 <div id="game-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:999; padding:10px;">
@@ -1022,7 +1022,7 @@ function syncAllMarketTimings() {
           e.preventDefault();
           e.stopImmediatePropagation();
           alert(`${market.name} बंद (CLOSED) हो चुका है! इसका रिजल्ट ${market.result} पर होम पेज पर खुलेगा।`);
-          window.location.href = '../dashd.html';
+          window.location.href = "dashd.html";
         };
       }
     });
