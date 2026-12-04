@@ -231,7 +231,7 @@
 
     // 6-अंकों का नया OTP बनाएं और सीधे ऐप के अंदर दिखाएं
     generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-    showAppMessage("आपका SK Royal OTP है: <span style='font-size:18px; letter-spacing:2px;'>" + generatedOTP + "</span>");
+    showAppMessage("आपका Satta King OTP है: <span style='font-size:18px; letter-spacing:2px;'>" + generatedOTP + "</span>");
     btn.innerText = "Resend OTP";
   }
 
@@ -258,7 +258,7 @@
       return;
     }
 
-    let users = JSON.parse(localStorage.getItem('sk_all_users')) || {};
+    let users = JSON.parse(localStorage.getItem('Satta King_all_users')) || {};
     users[phone] = {
       name: name,
       phone: phone,

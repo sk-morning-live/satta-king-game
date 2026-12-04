@@ -276,8 +276,8 @@
     // 1. लॉगिन/साइनअप किए गए यूजर का नाम, नंबर और बैलेंस दिखाना
    // 1. लॉगिन किए हुए यूज़र का असली नंबर और नंबर-वाइज़ बैलेंस हर सेकंड अपडेट करना
 function syncUserDashboard() {
-  const savedName = localStorage.getItem('sk_name');
-  const savedPhone = localStorage.getItem('sk_phone');
+  const savedName = localStorage.getItem('Satta King_name');
+  const savedPhone = localStorage.getItem('Satta King_phone');
 
   if (savedName && document.getElementById('u-name')) {
     document.getElementById('u-name').innerText = savedName;
@@ -287,7 +287,7 @@ function syncUserDashboard() {
   }
 
   // सिर्फ़ इसी मोबाइल नंबर का बैलेंस वॉलेट से निकालना
-  let wallets = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
+  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
   let myBalance = (savedPhone && wallets[savedPhone] !== undefined) ? parseFloat(wallets[savedPhone]) : 0;
 
   if (document.getElementById('u-bal')) {
@@ -347,14 +347,14 @@ function autoCleanTwoDaysHistory() {
   const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
   const now = Date.now();
 
-  let history = JSON.parse(localStorage.getItem('sk_history')) || [];
+  let history = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   const freshHistory = history.filter(item => {
     if (!item.createdAt) return true;
     return (now - item.createdAt) < TWO_DAYS_MS;
   });
 
   if (freshHistory.length !== history.length) {
-    localStorage.setItem('sk_history', JSON.stringify(freshHistory));
+    localStorage.setItem('Satta King_history', JSON.stringify(freshHistory));
   }
 }
 
@@ -365,8 +365,8 @@ function renderTwoDayBidsBox() {
   const listBox = document.getElementById('bids-list');
   if (!listBox) return;
 
-  const uPhone = localStorage.getItem('sk_phone');
-  const allHistory = JSON.parse(localStorage.getItem('sk_history')) || [];
+  const uPhone = localStorage.getItem('Satta King_phone');
+  const allHistory = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   const myBets = allHistory.filter(b => !uPhone || b.user === uPhone || b.user === "Guest User");
 
   if (myBets.length === 0) {
@@ -422,7 +422,7 @@ setInterval(renderTwoDayBidsBox, 5000);
         <!-- आपकी UPI डिटेल -->
         <div style="background:#0f172a; padding:10px; border-radius:8px; margin-bottom:12px; border:1px dashed #facc15;">
             <p style="font-size:12px; color:#cbd5e1; margin-bottom:4px;">नीचे दी गई UPI ID पर पेमेंट करें:</p>
-            <div style="font-size:15px; font-weight:bold; color:#facc15;" id="admin-upi">skroyal@upi</div>
+            <div style="font-size:15px; font-weight:bold; color:#facc15;" id="admin-upi">skRoyal@upi</div>
             <button type="button" onclick="copyUPI()" style="margin-top:6px; background:#334155; color:white; border:none; padding:4px 10px; border-radius:4px; font-size:11px; cursor:pointer;">📋 Copy UPI ID</button>
         </div>
 
@@ -470,7 +470,7 @@ setInterval(renderTwoDayBidsBox, 5000);
         // यहाँ पेमेंट वेरिफिकेशन और बैलेंस अपडेट का लॉजिक आएगा
         let currentBal = parseFloat(document.getElementById('u-bal').innerText) || 0;
         let newBal = (currentBal + amt).toFixed(2);
-        localStorage.setItem('sk_balance', newBal);
+        localStorage.setItem('Satta King_balance', newBal);
         document.getElementById('u-bal').innerText = newBal;
         alert("₹" + amt + " आपके वॉलेट में सफलतापूर्वक जोड़े गए हैं!");
         closeAddMoney();
@@ -482,8 +482,8 @@ function renderHomeLiveBoard() {
   if (!board) return;
 
   // play.html से टाइमिंग और रिजल्ट उठाना
-  const schedules = JSON.parse(localStorage.getItem('sk_market_schedules')) || [];
-  const declaredResults = JSON.parse(localStorage.getItem('sk_declared_results')) || {};
+  const schedules = JSON.parse(localStorage.getItem('Satta King_market_schedules')) || [];
+  const declaredResults = JSON.parse(localStorage.getItem('Satta King_declared_results')) || {};
   
   const now = new Date();
   const currentMins = now.getHours() * 60 + now.getMinutes();
@@ -544,12 +544,12 @@ function openHistoryModal() {
   const now = Date.now();
 
   // 2 दिन से पुरानी हिस्ट्री साफ़ करना
-  let history = JSON.parse(localStorage.getItem('sk_history')) || [];
+  let history = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   history = history.filter(item => !item.createdAt || (now - item.createdAt) < TWO_DAYS_MS);
-  localStorage.setItem('sk_history', JSON.stringify(history));
+  localStorage.setItem('Satta King_history', JSON.stringify(history));
 
   const modalList = document.getElementById('modal-history-list');
-  const uPhone = localStorage.getItem('sk_phone');
+  const uPhone = localStorage.getItem('Satta King_phone');
   const myBets = history.filter(b => !uPhone || b.user === uPhone || b.user === "Guest User");
 
   if (myBets.length === 0) {
@@ -602,12 +602,12 @@ function openHistoryModal() {
 function triggerFinalHistoryModal() {
     const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
     const now = Date.now();
-    const uPhone = localStorage.getItem('sk_phone');
+    const uPhone = localStorage.getItem('Satta King_phone');
 
     // 1. तीनों जगहों से डेटा निकालें (Bet, Deposit, Withdraw)
-    let bets = JSON.parse(localStorage.getItem('sk_history')) || [];
-    let deposits = JSON.parse(localStorage.getItem('sk_deposit_requests')) || [];
-    let withdraws = JSON.parse(localStorage.getItem('sk_withdraw_requests')) || [];
+    let bets = JSON.parse(localStorage.getItem('Satta King_history')) || [];
+    let deposits = JSON.parse(localStorage.getItem('Satta King_deposit_requests')) || [];
+    let withdraws = JSON.parse(localStorage.getItem('Satta King_withdraw_requests')) || [];
 
     // 2. सब को एक ही फॉर्मेट में बदलकर एक लिस्ट में जोड़ें
     let allHistory = [];

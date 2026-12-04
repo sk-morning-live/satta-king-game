@@ -510,7 +510,7 @@ function toggleCrossingDigit(digit) {
 
 // बेट रिकॉर्ड सेव करना (बिना किसी बैलेंस रोक के)
 function processBet(totalAmount, gameType, selectedNumbers) {
-  let historyList = JSON.parse(localStorage.getItem('sk_history')) || [];
+  let historyList = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   const newEntry = {
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
     market: activeMarket,
@@ -519,7 +519,7 @@ function processBet(totalAmount, gameType, selectedNumbers) {
     amount: totalAmount
   };
   historyList.unshift(newEntry);
-  localStorage.setItem('sk_history', JSON.stringify(historyList));
+  localStorage.setItem('Satta King_history', JSON.stringify(historyList));
   return true;
 }
 
@@ -890,9 +890,9 @@ function submitMasterBet() {
     numbers = mgGeneratedCrsPairs.join(', ');
   }
   // 👇 लाइन 807: बेट लगाने से पहले बैलेंस चेक करना और पॉइंट्स काटना 👇
-  const uPhone = localStorage.getItem('sk_phone') || localStorage.getItem('sk_name') || "Guest User";
-  let wallets = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
-  let currentBal = wallets[uPhone] !== undefined ? parseFloat(wallets[uPhone]) : (parseFloat(localStorage.getItem('sk_user_balance')) || 0);
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('Satta King_name') || "Guest User";
+  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
+  let currentBal = wallets[uPhone] !== undefined ? parseFloat(wallets[uPhone]) : (parseFloat(localStorage.getItem('Satta King_user_balance')) || 0);
 
   if (currentBal < total) {
     return alert(`आपके खाते में पर्याप्त पॉइंट्स नहीं हैं! आपका वर्तमान बैलेंस: ${currentBal.toFixed(2)} PTS है। कृपया एडमिन से पॉइंट्स जुड़वाएं।`);
@@ -901,11 +901,11 @@ function submitMasterBet() {
   // बैलेंस में से बेट की राशि घटाना और सेव करना
   let updatedBal = currentBal - total;
   wallets[uPhone] = updatedBal;
-  localStorage.setItem('sk_user_wallets', JSON.stringify(wallets));
-  localStorage.setItem('sk_user_balance', updatedBal.toFixed(2));
-  localStorage.setItem('sk_balance', updatedBal.toFixed(2));
+  localStorage.setItem('Satta King_user_wallets', JSON.stringify(wallets));
+  localStorage.setItem('Satta King_user_balance', updatedBal.toFixed(2));
+  localStorage.setItem('Satta King_balance', updatedBal.toFixed(2));
 
-  let historyList = JSON.parse(localStorage.getItem('sk_history')) || [];
+  let historyList = JSON.parse(localStorage.getItem('Satta King_history')) || [];
   historyList.unshift({
     user: uPhone,
     time: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
@@ -917,7 +917,7 @@ function submitMasterBet() {
     winAmt: 0,
     createdAt : Date.now()
   });
-  localStorage.setItem('sk_history', JSON.stringify(historyList));
+  localStorage.setItem('Satta King_history', JSON.stringify(historyList));
 
   alert(`${mgMarket} (${mgMode}): कुल ₹${total} की बेट लग गई है!`);
 
@@ -973,7 +973,7 @@ function syncAllMarketTimings() {
   const now = new Date();
   const currentMins = now.getHours() * 60 + now.getMinutes();
 
-  localStorage.setItem('sk_market_schedules', JSON.stringify(MARKET_SCHEDULES));
+  localStorage.setItem('Satta King_market_schedules', JSON.stringify(MARKET_SCHEDULES));
 
   // सीधे हर .game-card को पकड़कर लाइव टाइमिंग और बटन अपडेट करना
   document.querySelectorAll('.game-card').forEach(card => {
@@ -1033,9 +1033,9 @@ syncAllMarketTimings();
 setInterval(syncAllMarketTimings, 5000);
 // play.html पर ऊपर दिख रहे PTS बैलेंस को हर सेकंड अपडेट करना
 setInterval(function() {
-  const uPhone = localStorage.getItem('sk_phone') || localStorage.getItem('sk_name') || "Guest User";
-  let wallets = JSON.parse(localStorage.getItem('sk_user_wallets')) || {};
-  let bal = wallets[uPhone] !== undefined ? wallets[uPhone] : (localStorage.getItem('sk_user_balance') || "0.00");
+  const uPhone = localStorage.getItem('Satta King_phone') || localStorage.getItem('Satta King_name') || "Guest User";
+  let wallets = JSON.parse(localStorage.getItem('Satta King_user_wallets')) || {};
+  let bal = wallets[uPhone] !== undefined ? wallets[uPhone] : (localStorage.getItem('Satta King_user_balance') || "0.00");
 
   document.querySelectorAll('div, span, button').forEach(el => {
     if (el.children.length === 0 && el.innerText.includes('PTS')) {
