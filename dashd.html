@@ -88,14 +88,6 @@
         </div>
     </div>
 
-    <div class="board">
-        <div class="board-head">⚡ LIVE RESULT CHART (TODAY) ⚡</div>
-        <table>
-            <thead><tr><th>MARKET & TIME</th><th>OLD</th><th>NEW</th></tr></thead>
-            <tbody id="live-table"></tbody>
-        </table>
-    </div>
-
     <div style="background:#0f172a; color:white; padding:15px; border-radius:12px; margin:15px 0; border:1px solid #334155;">
       <h3 style="color:#facc15; margin-top:0; text-align:center;">LIVE MARKET TIMING & RESULT</h3>
       <div id="home-live-board" style="display:grid; gap:10px;"></div>
@@ -700,7 +692,7 @@ document.addEventListener('click', function(e) {
     </div>
     <div style="text-align:left;">
       <label style="font-size:13px; color:#cbd5e1;">1. जमा की गई राशि (₹):</label>
-      <input type="number" id="new-deposit-amt" min="1" placeholder="उदाहरण: 200, 500, 1000" style="width:100%; padding:10px; margin:6px 0 12px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px;">
+      <input type="number" id="new-deposit-amt" min="0" placeholder="उदाहरण: 200, 500, 1000" style="width:100%; padding:10px; margin:6px 0 12px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px;">
       <label style="font-size:13px; color:#cbd5e1;">2. 12-अंकों का UTR / Ref नंबर:</label>
       <input type="text" id="new-deposit-utr" maxlength="12" placeholder="12 अंकों का UTR नंबर डालें" style="width:100%; padding:10px; margin:6px 0 14px 0; border-radius:6px; border:none; box-sizing:border-box; font-size:15px; font-family:monospace;">
     </div>
@@ -756,8 +748,8 @@ function submitNewDepositRequest() {
   const amt = parseFloat(document.getElementById('new-deposit-amt').value);
   const utr = document.getElementById('new-deposit-utr').value.trim();
 
-  if (isNaN(amt) || amt <= 0) {
-    return alert("कृपया वैध राशि (₹1 या उससे अधिक) दर्ज करें!");
+  if (isNaN(amt) || amt < 0) {
+    return alert("कृपया वैध राशि (₹0 या उससे अधिक) दर्ज करें!");
   }
   if (utr.length !== 12 || isNaN(utr)) {
     return alert("कृपया 12-अंकों का सही UTR / Ref नंबर दर्ज करें!");
@@ -828,7 +820,7 @@ function triggerWithdrawFromWallet() {
       </div>
       <div style="text-align:left;">
         <label style="font-size:12px; color:#94a3b8;">1. जमा की गई राशि (₹):</label>
-        <input type="number" id="pro-add-amt" min="1" placeholder="राशि लिखें (जैसे 200, 500)" style="width:100%; padding:10px; margin:5px 0 10px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px;">
+        <input type="number" id="pro-add-amt" min="0" placeholder="राशि लिखें (जैसे 200, 500)" style="width:100%; padding:10px; margin:5px 0 10px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px;">
         <label style="font-size:12px; color:#94a3b8;">2. 12-अंकों का UTR / Ref नंबर:</label>
         <input type="text" id="pro-add-utr" maxlength="12" placeholder="12 अंकों का UTR नंबर डालें" style="width:100%; padding:10px; margin:5px 0 14px 0; border-radius:8px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box; font-size:14px; font-family:monospace;">
       </div>
@@ -865,7 +857,7 @@ function captureUserLocation() {
         localStorage.setItem('sk_user_location', userLiveLocationText);
       },
       () => {
-        userLiveLocationText = "india (GPS Off)";
+        userLiveLocationText = "uk (GPS Off)";
       }
     );
   }
@@ -979,7 +971,7 @@ function submitProWithdraw() {
   const upi = document.getElementById('pro-wd-upi').value.trim();
   const currentBal = parseFloat(document.getElementById('u-bal')?.innerText) || 0;
 
-  if (isNaN(amt) || amt <= 0) return alert("कृपया निकालने की सही राशि डालें!");
+  if (isNaN(amt) || amt < 0) return alert("कृपया निकालने की सही राशि डालें!");
   if (amt > currentBal) return alert(`पर्याप्त बैलेंस नहीं है! उपलब्ध बैलेंस: ${currentBal} PTS`);
   if (upi.length < 5) return alert("कृपया अपना सही UPI ID या मोबाइल नंबर डालें!");
 
