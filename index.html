@@ -426,5 +426,20 @@
     }, 800);
   });
 </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const downloadBtn = document.getElementById("download-app-btn");
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+    // Android WebView (APK) ya Standalone App ki pehchan karne ke liye
+    const isAndroidApp = /wv/.test(userAgent) || 
+                         window.matchMedia('(display-mode: standalone)').matches || 
+                         window.navigator.standalone === true;
+
+    if (isAndroidApp && downloadBtn) {
+      downloadBtn.style.display = "none";
+    }
+  });
+</script>
 </body>
 </html>
